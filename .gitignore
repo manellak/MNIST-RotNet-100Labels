@@ -4,4 +4,12 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
-outputs/
+# Résultats finaux RotNet partagés avec le groupe.
+outputs/*
+!outputs/rotnet/
+outputs/rotnet/*
+!outputs/rotnet/seed42/
+!outputs/rotnet/seed123/
+!outputs/rotnet/seed2026/
+!outputs/rotnet/seed123.log
+!outputs/rotnet/seed2026.log

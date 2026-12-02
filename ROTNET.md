@@ -96,8 +96,9 @@ model.features.load_state_dict(state, strict=True)
 ```
 
 Les checkpoints d'essai technique et ceux de l'ancien CNN provisoire ne doivent
-pas être utilisés pour les résultats finaux. `data/` et `outputs/` sont ignorés
-par Git ; partager les poids via le stockage convenu avec le groupe.
+pas être utilisés pour les résultats finaux. Les résultats finaux des trois graines
+sont versionnés dans `outputs/rotnet/seed42/`, `seed123/` et `seed2026/`.
+Les données téléchargées, essais techniques et fichiers temporaires restent ignorés par Git.
 
 ## Section dans le notebook
 
@@ -111,8 +112,8 @@ mesures réellement sauvegardées.
 Les entraînements incomplets sont signalés comme intermédiaires.
 Aucun chemin personnel n’est nécessaire : ouvrir le notebook à la racine du
 projet et conserver les résultats sous `outputs/rotnet/seed42/` (ou les autres
-graines). Ces dossiers étant ignorés par Git, les joindre séparément au rendu
-pour permettre la réexécution des cellules de lecture.
+graines). Ces trois dossiers sont inclus dans Git pour permettre la lecture des
+résultats et le chargement des extracteurs directement après clonage.
 
 Le tableau de suivi du notebook distingue les répétitions terminées des résultats
 intermédiaires. Les sauvegardes du modèle, de l’extracteur et de l’historique

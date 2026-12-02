@@ -35,3 +35,13 @@ Le pool est un tirage proposé en l'absence d'un découpage fourni par l'enseign
 ## Article de référence
 
 Gidaris, S., Singh, P. et Komodakis, N. (2018). *Unsupervised Representation Learning by Predicting Image Rotations*. ICLR.
+
+## Résultats RotNet
+
+Le notebook contient aussi le préentraînement auto-supervisé et ses figures.
+Les résultats finaux des graines 42, 123 et 2026 sont inclus dans
+`outputs/rotnet/seed42/`, `seed123/` et `seed2026/` : extracteur `features.pt`,
+checkpoint complet `rotnet.pt`, configuration, historique, courbes et indices du pool.
+Chaque entraînement a terminé 30 époques sans utiliser les labels des chiffres.
+Voir `ROTNET.md` pour charger les extracteurs et lancer le script.
+Les essais techniques et fichiers temporaires ne sont pas inclus dans le rendu.

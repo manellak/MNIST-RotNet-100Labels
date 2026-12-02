@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.08884021635809913,
+    "rotation_accuracy": 0.9738
+  },
+  {
+    "epoch": 2,
+    "loss": 0.025448487274162473,
+    "rotation_accuracy": 0.99125
+  },
+  {
+    "epoch": 3,
+    "loss": 0.02199720898093656,
+    "rotation_accuracy": 0.992025
+  },
+  {
+    "epoch": 4,
+    "loss": 0.018450634700478984,
+    "rotation_accuracy": 0.993325
+  },
+  {
+    "epoch": 5,
+    "loss": 0.016528313313541,
+    "rotation_accuracy": 0.994075
+  },
+  {
+    "epoch": 6,
+    "loss": 0.014183333569951356,
+    "rotation_accuracy": 0.9948125
+  },
+  {
+    "epoch": 7,
+    "loss": 0.018176390922639986,
+    "rotation_accuracy": 0.9940125
+  },
+  {
+    "epoch": 8,
+    "loss": 0.01222828223069082,
+    "rotation_accuracy": 0.99564375
+  },
+  {
+    "epoch": 9,
+    "loss": 0.01202689864760614,
+    "rotation_accuracy": 0.99550625
+  },
+  {
+    "epoch": 10,
+    "loss": 0.010709997500135796,
+    "rotation_accuracy": 0.99625
+  },
+  {
+    "epoch": 11,
+    "loss": 0.011690884722804185,
+    "rotation_accuracy": 0.99585
+  },
+  {
+    "epoch": 12,
+    "loss": 0.009329045120696537,
+    "rotation_accuracy": 0.996525
+  },
+  {
+    "epoch": 13,
+    "loss": 0.011126563499565235,
+    "rotation_accuracy": 0.9959375
+  },
+  {
+    "epoch": 14,
+    "loss": 0.009229713298610295,
+    "rotation_accuracy": 0.99675625
+  },
+  {
+    "epoch": 15,
+    "loss": 0.008363862959985272,
+    "rotation_accuracy": 0.99713125
+  },
+  {
+    "epoch": 16,
+    "loss": 0.00828978687300696,
+    "rotation_accuracy": 0.99698125
+  },
+  {
+    "epoch": 17,
+    "loss": 0.008862984936677094,
+    "rotation_accuracy": 0.9967
+  },
+  {
+    "epoch": 18,
+    "loss": 0.0075275163177473585,
+    "rotation_accuracy": 0.997425
+  },
+  {
+    "epoch": 19,
+    "loss": 0.006969316589608207,
+    "rotation_accuracy": 0.9975
+  },
+  {
+    "epoch": 20,
+    "loss": 0.006527457264260648,
+    "rotation_accuracy": 0.9977
+  },
+  {
+    "epoch": 21,
+    "loss": 0.007468255731813406,
+    "rotation_accuracy": 0.99736875
+  },
+  {
+    "epoch": 22,
+    "loss": 0.0060977089660809725,
+    "rotation_accuracy": 0.99783125
+  },
+  {
+    "epoch": 23,
+    "loss": 0.0074292969840667866,
+    "rotation_accuracy": 0.997375
+  },
+  {
+    "epoch": 24,
+    "loss": 0.004997594661239054,
+    "rotation_accuracy": 0.998175
+  },
+  {
+    "epoch": 25,
+    "loss": 0.006588979169830781,
+    "rotation_accuracy": 0.99763125
+  },
+  {
+    "epoch": 26,
+    "loss": 0.006812053491234383,
+    "rotation_accuracy": 0.99751875
+  },
+  {
+    "epoch": 27,
+    "loss": 0.0038899118095697305,
+    "rotation_accuracy": 0.9985625
+  },
+  {
+    "epoch": 28,
+    "loss": 0.005330357982348778,
+    "rotation_accuracy": 0.99801875
+  },
+  {
+    "epoch": 29,
+    "loss": 0.0051845391289095915,
+    "rotation_accuracy": 0.998175
+  },
+  {
+    "epoch": 30,
+    "loss": 0.005617722305415554,
+    "rotation_accuracy": 0.9979375
+  }
+]
