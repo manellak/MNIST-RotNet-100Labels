@@ -1,0 +1,22 @@
+[project]
+name = "mnist-rotnet-100labels"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "chaimaa", email = "chaimaa44arsalane@gmail.com" }
+]
+requires-python = ">=3.8"
+dependencies = [
+    "matplotlib>=3.7.5",
+    "numpy>=1.24.4",
+    "torch>=2.4.1",
+    "torchvision>=0.19.1",
+]
+
+[project.scripts]
+mnist-rotnet-100labels = "mnist_rotnet_100labels:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
