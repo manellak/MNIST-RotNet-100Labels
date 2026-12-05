@@ -5,11 +5,7 @@ __pycache__/
 .DS_Store
 .venv/
 # Résultats finaux RotNet partagés avec le groupe.
-outputs/*
-!outputs/rotnet/
-outputs/rotnet/*
-!outputs/rotnet/seed42/
-!outputs/rotnet/seed123/
-!outputs/rotnet/seed2026/
-!outputs/rotnet/seed123.log
-!outputs/rotnet/seed2026.log
+results/rotnet/*
+!results/rotnet/seed42/
+!results/rotnet/seed123/
+!results/rotnet/seed2026/
