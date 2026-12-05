@@ -2,13 +2,13 @@
 
 import matplotlib.pyplot as plt
 from torchvision import datasets, transforms
-from rotations import rotate_batch
+from src.rotations import rotate_batch
 
 ANGLES = ["0°", "90°", "180°", "270°"]
 
 
 def main():
-    train = datasets.MNIST(root="../data", train=True, transform=transforms.ToTensor())
+    train = datasets.MNIST(root="data", train=True, transform=transforms.ToTensor())
     # prendre un 7 (forme asymétrique, facile à vérifier visuellement)
     for i, (img, label) in enumerate(train):
         if label == 7:
@@ -26,7 +26,7 @@ def main():
 
     fig.suptitle(f"Vérification des rotations (chiffre {label})")
     plt.tight_layout()
-    plt.savefig("../figures/rotation_verification.png", dpi=150)
+    plt.savefig("figures/rotation_verification.png", dpi=150)
     plt.close()
     print("Figure sauvegardée dans figures/rotation_verification.png")
 

@@ -62,7 +62,7 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
     name = f"smoke_seed{seed}" if smoke_test else f"seed{seed}"
-    output = Path(output_dir) if output_dir else ROOT / "outputs/rotnet" / name
+    output = Path(output_dir) if output_dir else ROOT / "results/rotnet" / name
     output_display = (output.resolve().relative_to(ROOT)
                       if output.resolve().is_relative_to(ROOT) else Path(output.name))
     if output.exists() and not resume:

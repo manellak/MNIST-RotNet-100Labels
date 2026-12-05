@@ -31,7 +31,7 @@ python3 src/pretrain_rotnet.py --smoke-test
 
 Il utilise huit images artificielles et une seule époque. Ses scores **ne sont
 pas des résultats scientifiques MNIST**. Les fichiers vont dans
-`outputs/rotnet/smoke_seed42/`.
+`results/rotnet/smoke_seed42/`.
 
 ## Vrai préentraînement
 
@@ -48,20 +48,21 @@ Les options utiles restent disponibles : `--seed`, `--epochs`, `--batch-size`,
 sont définis relativement au dépôt : aucun chemin personnel n’est nécessaire.
 
 Le programme refuse un dossier de sortie déjà existant. Pour un nouvel essai,
-choisir un dossier neuf, par exemple `--output-dir outputs/rotnet/essai_2`.
+choisir un dossier neuf, par exemple `--output-dir results/rotnet/essai_2`.
 Pour les répétitions prévues, utiliser les graines 42, 123 et 2026 ; cela ne
 change pas le pool d'images : seules l'initialisation du réseau et l'ordre des lots changent.
 
 ## Les fichiers à transmettre
 
-Dans `outputs/rotnet/seed42/` :
+Dans `results/rotnet/seed42/` :
 
 - `features.pt` : extracteur pour le transfert ;
 - `rotnet.pt` : modèle complet, optimiseur, époque et configuration ;
 - `config.json` : paramètres et provenance ;
 - `history.json` : perte et précision de rotation sur l'apprentissage ;
 - `curves.png` : les deux courbes ;
-- `pool_indices.npy` : copie des indices réellement utilisés (MNIST uniquement).
+- `pool_indices.npy` : copie des indices réellement utilisés (MNIST uniquement) ;
+- `train.log` : journal d'entraînement (graines 123 et 2026).
 
 La précision des rotations ne mesure pas la reconnaissance des chiffres.
 Pour reprendre un entraînement interrompu, conserver son dossier et lancer :
@@ -81,7 +82,7 @@ Depuis le notebook, on peut aussi appeler directement la fonction :
 ```python
 from src.pretrain_rotnet import pretrain_rotnet
 
-modele, historique = pretrain_rotnet(smoke_test=True, output_dir="outputs/rotnet/essai_notebook")
+modele, historique = pretrain_rotnet(smoke_test=True, output_dir="results/rotnet/essai_notebook")
 ```
 
 Le transfert utilise l'extracteur dans le même CNN avec dix sorties :
@@ -91,13 +92,13 @@ import torch
 from src.models import SmallCNN
 
 model = SmallCNN(num_classes=10)
-state = torch.load("outputs/rotnet/seed42/features.pt", map_location="cpu", weights_only=True)
+state = torch.load("results/rotnet/seed42/features.pt", map_location="cpu", weights_only=True)
 model.features.load_state_dict(state, strict=True)
 ```
 
 Les checkpoints d'essai technique et ceux de l'ancien CNN provisoire ne doivent
 pas être utilisés pour les résultats finaux. Les résultats finaux des trois graines
-sont versionnés dans `outputs/rotnet/seed42/`, `seed123/` et `seed2026/`.
+sont versionnés dans `results/rotnet/seed42/`, `seed123/` et `seed2026/`.
 Les données téléchargées, essais techniques et fichiers temporaires restent ignorés par Git.
 
 ## Section dans le notebook
@@ -111,7 +112,7 @@ mesures réellement sauvegardées.
 `GRAINE_ROTNET` choisit la répétition et `DOSSIER_ROTNET` indique son chemin relatif.
 Les entraînements incomplets sont signalés comme intermédiaires.
 Aucun chemin personnel n’est nécessaire : ouvrir le notebook à la racine du
-projet et conserver les résultats sous `outputs/rotnet/seed42/` (ou les autres
+projet et conserver les résultats sous `results/rotnet/seed42/` (ou les autres
 graines). Ces trois dossiers sont inclus dans Git pour permettre la lecture des
 résultats et le chargement des extracteurs directement après clonage.
 
