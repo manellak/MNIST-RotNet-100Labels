@@ -1,22 +1,29 @@
 [project]
 name = "mnist-rotnet-100labels"
 version = "0.1.0"
-description = "Add your description here"
+description = "Préentraînement RotNet et classification MNIST avec 100 labels"
 readme = "README.md"
 authors = [
-    { name = "chaimaa", email = "chaimaa44arsalane@gmail.com" }
+    { name = "chaimaa", email = "chaimaa44arsalane@gmail.com" },
+    { name = "Sabrina Belaribi" },
+    { name = "Sirine Boughanem" },
+    { name = "Manel Lakrouz" },
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = [
-    "matplotlib>=3.7.5",
-    "numpy>=1.24.4",
-    "torch>=2.4.1",
-    "torchvision>=0.19.1",
+    "matplotlib>=3.10.7",
+    "numpy>=2.3.5",
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
 ]
 
-[project.scripts]
-mnist-rotnet-100labels = "mnist_rotnet_100labels:main"
+[dependency-groups]
+# Noyau Jupyter pour exécuter pipeline.ipynb dans VS Code.
+dev = [
+    "ipykernel>=7.1.0",
+]
 
-[build-system]
-requires = ["uv_build>=0.12.21,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+# Projet d'expériences (notebook + scripts) : uv installe les dépendances
+# sans construire de paquet Python.
+package = false
