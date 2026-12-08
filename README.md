@@ -35,14 +35,15 @@ projet/
 │   ├── rotations.py          # rotations 0°, 90°, 180°, 270°
 │   ├── train_supervised.py   # entraînement et sauvegarde de la référence A
 │   ├── pretrain_rotnet.py    # préentraînement RotNet
-│   └── transfer_learning.py  # fichier prévu pour le transfert
+│   └── transfer_learning.py  # transfert : extracteur gelé (C) et fine-tuning (D)
 ├── scripts/                  # outils ponctuels, lancés depuis la racine
 │   ├── select_labels.py      # python -m scripts.select_labels
 │   └── verify_rotations.py   # python -m scripts.verify_rotations
 ├── splits/                   # indices du pool (40 000) et des 100 labels (3 graines)
 ├── results/
 │   ├── reference_supervisee_40000_labels/  # métriques et poids de la référence A
-│   └── rotnet/seed42/, seed123/, seed2026/ # résultats RotNet
+│   ├── rotnet/seed42/, seed123/, seed2026/ # résultats RotNet
+│   └── transfer/             # résultats du transfert C et D, par graine
 ├── figures/                  # figures du notebook et du rapport
 └── docs/
     ├── rapport/              # rapport final
@@ -69,3 +70,21 @@ et journal d'entraînement `train.log` (graines 123 et 2026).
 Chaque entraînement a terminé 30 époques sans utiliser les labels des chiffres.
 Voir `docs/ROTNET.md` pour charger les extracteurs et lancer le script.
 Les essais techniques et fichiers temporaires ne sont pas inclus dans le rendu.
+
+## Transfert : extracteur gelé (C) et fine-tuning (D)
+
+`src/transfer_learning.py` réutilise l'extracteur RotNet de chaque graine (`results/rotnet/seed<graine>/features.pt`) avec une nouvelle tête à 10 sorties, entraînée sur les 100 images de `splits/labels_seed<graine>.npz` :
+
+- **C** (`--mode frozen`) : extracteur gelé, seule la tête apprend (Adam, taux 0,001) ;
+- **D** (`--mode finetune`) : toutes les couches apprennent, avec deux taux (extracteur 0,0001, tête 0,001).
+
+Les deux modes utilisent des lots de 20 images et 30 époques, et partent de la même tête initiale pour une graine donnée. Depuis la racine du projet :
+
+```powershell
+python src/transfer_learning.py --mode frozen --seed 42   # une expérience
+python src/transfer_learning.py --all                     # C et D pour les graines 42, 123 et 2026
+```
+
+Les options `--features` et `--labels` permettent de choisir d'autres fichiers. Le programme refuse un extracteur d'une autre graine ou incomplet, vérifie que C laisse l'extracteur inchangé et que D le modifie, et refuse de remplacer un dossier existant.
+
+Les résultats sont dans `results/transfer/C_gele_seed<graine>/` et `results/transfer/D_finetuning_seed<graine>/` : `metrics.json` (configuration, 100 indices utilisés, historique, contrôles, `test_accuracy` entre 0 et 1, matrice de confusion) et `model.pt`. La section 10 du notebook présente les résultats et les figures `figures/transfert_comparaison.png` et `figures/transfert_confusion_seed42.png`.
