@@ -34,3 +34,19 @@ def load_mnist(data_dir="data", split_path="splits/pool_seed42.npz", download=Tr
     # Conserver la provenance pour les configurations d'expériences.
     pool.split_path = str(split_path.resolve())
     return pool, test
+
+
+def load_labeled_subset(labels_path, train):
+    """Même sélection validée pour B, C et D : 100 indices du train officiel."""
+    with np.load(labels_path, allow_pickle=False) as saved:
+        indices = saved["label_indices"]
+    root = Path(__file__).resolve().parents[1]
+    with np.load(root / "splits/pool_seed42.npz", allow_pickle=False) as saved:
+        pool = saved["pool_indices"]
+    if (indices.shape != (100,) or not np.issubdtype(indices.dtype, np.integer)
+            or len(np.unique(indices)) != 100 or not np.isin(indices, pool).all()):
+        raise ValueError("Il faut 100 indices entiers uniques appartenant au pool commun.")
+    targets = train.targets.numpy()[indices]
+    if not np.array_equal(np.bincount(targets, minlength=10), np.full(10, 10)):
+        raise ValueError("Le tirage doit contenir exactement 10 images par chiffre.")
+    return Subset(train, indices.tolist()), indices

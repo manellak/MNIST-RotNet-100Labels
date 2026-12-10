@@ -1,0 +1,18 @@
+{
+  "state": "passed",
+  "python": "3.12.3",
+  "environment": "Installation indépendante depuis uv.lock avec uv sync --frozen",
+  "delivery_copy": "Copie temporaire sans dossier Git ; cache MNIST local partagé explicitement",
+  "notebook_cells": 83,
+  "notebook_errors": 0,
+  "training_disabled": true,
+  "main_models_100_labels_verified": 18,
+  "ablation_models_verified": 12,
+  "pdf_pages": 52,
+  "pdf_and_sources_sha256_verified": true,
+  "pdf_sha256": "79625ebb80b46739597c2d0f8ed09aad33d7055670a9daed8b753f86420a2193",
+  "ablation_mean_accuracy": 0.8298333333333333,
+  "git_actions": false,
+  "organization_checked": true,
+  "report_build_command": "python -m scripts.build_report"
+}

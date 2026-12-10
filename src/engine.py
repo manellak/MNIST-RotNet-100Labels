@@ -26,6 +26,8 @@ def train_one_epoch(model, loader, optimizer, device):
         optimizer.zero_grad()
         scores = model(images)
         loss = criterion(scores, labels)
+        if not torch.isfinite(loss):
+            raise RuntimeError("Perte non finie : entraînement arrêté.")
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * labels.size(0)

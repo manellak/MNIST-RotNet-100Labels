@@ -1,0 +1,72 @@
+{
+  "epochs": 30,
+  "device": "cpu",
+  "batch_size": 20,
+  "lr_head": 0.001,
+  "lr_encoder_finetune": 0.0001,
+  "variants": [
+    "features64",
+    "convolutions"
+  ],
+  "selection": "moyenne validation, puis perte pour départager",
+  "budget": "80 fit + 20 validation parmi les 100 labels ; refit final sur les mêmes 100",
+  "warning": "Adaptation étudiée après les premiers résultats ; pas de garantie de gain.",
+  "provenance": {
+    "42": {
+      "python_version": "3.12.3",
+      "torch_version": "2.2.2",
+      "torchvision_version": "0.17.2",
+      "numpy_version": "1.26.4",
+      "preprocessing": "ToTensor: float32, 1x28x28, pixels in [0,1], no augmentation",
+      "pool_sha256": "8335655915bcc652f1a0faccd3d9319cfe137a02162c781d5e50e0f5e5cc41f3",
+      "mnist_sha256": {
+        "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+        "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+        "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+        "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      },
+      "deterministic_algorithms": true,
+      "cpu_threads": 2,
+      "labels_sha256": "84121c94ab9d10c94e1947dd3a6f223aad6519ec70acee1546551577cdd42a64"
+    },
+    "123": {
+      "python_version": "3.12.3",
+      "torch_version": "2.2.2",
+      "torchvision_version": "0.17.2",
+      "numpy_version": "1.26.4",
+      "preprocessing": "ToTensor: float32, 1x28x28, pixels in [0,1], no augmentation",
+      "pool_sha256": "8335655915bcc652f1a0faccd3d9319cfe137a02162c781d5e50e0f5e5cc41f3",
+      "mnist_sha256": {
+        "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+        "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+        "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+        "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      },
+      "deterministic_algorithms": true,
+      "cpu_threads": 2,
+      "labels_sha256": "c726b93bfc4069f6c5f988bc3df243949b4032eb59be87f1ab73a4d383bd7f39"
+    },
+    "2026": {
+      "python_version": "3.12.3",
+      "torch_version": "2.2.2",
+      "torchvision_version": "0.17.2",
+      "numpy_version": "1.26.4",
+      "preprocessing": "ToTensor: float32, 1x28x28, pixels in [0,1], no augmentation",
+      "pool_sha256": "8335655915bcc652f1a0faccd3d9319cfe137a02162c781d5e50e0f5e5cc41f3",
+      "mnist_sha256": {
+        "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+        "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+        "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+        "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      },
+      "deterministic_algorithms": true,
+      "cpu_threads": 2,
+      "labels_sha256": "32337838a79babf3fbbd28c1abac92411f3c2ff341daa3cdfb93a499d00aa21f"
+    }
+  },
+  "source_features_sha256": {
+    "42": "faf69a2cf675d023505c30de82b7b09a4dd3b2dae1acff5b6133b40b69d67959",
+    "123": "41bef61ea6c06d2f8b5556ca2135c02aeffda7dbd58522a7b066a415dff74baa",
+    "2026": "0ad07d06be425c5ee8ef2967ac11088da49593e1298a4ee68ff5409a485556d0"
+  }
+}

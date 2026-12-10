@@ -1,0 +1,429 @@
+{
+  "config": {
+    "method": "D",
+    "mode": "finetune",
+    "seed": 123,
+    "provenance": {
+      "python_version": "3.12.3",
+      "torch_version": "2.2.2",
+      "torchvision_version": "0.17.2",
+      "numpy_version": "1.26.4",
+      "preprocessing": "ToTensor: float32, 1x28x28, pixels in [0,1], no augmentation",
+      "pool_sha256": "8335655915bcc652f1a0faccd3d9319cfe137a02162c781d5e50e0f5e5cc41f3",
+      "mnist_sha256": {
+        "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+        "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+        "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+        "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      },
+      "deterministic_algorithms": true,
+      "cpu_threads": 2,
+      "labels_sha256": "c726b93bfc4069f6c5f988bc3df243949b4032eb59be87f1ab73a4d383bd7f39"
+    },
+    "source_checkpoint_sha256": "41bef61ea6c06d2f8b5556ca2135c02aeffda7dbd58522a7b066a415dff74baa",
+    "labels_path": "splits/labels_seed123.npz",
+    "labeled_indices": [
+      44872,
+      54922,
+      51546,
+      27283,
+      44578,
+      52597,
+      58768,
+      22441,
+      48039,
+      48547,
+      13296,
+      25394,
+      13129,
+      10006,
+      36649,
+      44453,
+      58991,
+      10301,
+      28794,
+      50589,
+      55559,
+      33697,
+      11018,
+      31884,
+      49090,
+      44758,
+      39429,
+      47228,
+      52784,
+      19808,
+      32685,
+      3460,
+      16530,
+      25789,
+      56234,
+      57879,
+      29476,
+      8957,
+      13099,
+      56012,
+      51780,
+      21163,
+      21875,
+      47674,
+      13901,
+      53364,
+      28089,
+      31552,
+      16851,
+      51255,
+      40172,
+      48512,
+      58908,
+      7244,
+      39562,
+      14670,
+      41582,
+      55076,
+      31346,
+      57248,
+      58798,
+      10979,
+      14031,
+      32119,
+      36561,
+      6869,
+      50113,
+      49060,
+      24804,
+      47497,
+      54542,
+      42296,
+      52405,
+      22826,
+      21335,
+      23427,
+      21761,
+      31850,
+      16186,
+      34807,
+      59865,
+      20315,
+      7215,
+      57870,
+      3961,
+      53865,
+      54137,
+      25362,
+      19777,
+      21211,
+      34044,
+      46985,
+      52333,
+      29752,
+      12600,
+      19393,
+      26513,
+      42315,
+      19832,
+      47540
+    ],
+    "num_digit_labels": 100,
+    "pool_indices": "splits/pool_seed42.npz",
+    "source_checkpoint": "results/nouvelle_campagne/rotnet/seed123/features.pt",
+    "pretraining_images": 40000,
+    "pretraining_epochs": 30,
+    "head_initialisation": "SmallCNN(num_classes=10) après set_seed(123)",
+    "epochs": 30,
+    "batch_size": 20,
+    "optimizer": "Adam",
+    "learning_rate_head": 0.001,
+    "learning_rate_features": 0.0001,
+    "trainable_parameters": 105866,
+    "parameters": 105866,
+    "architecture": "src.models.SmallCNN",
+    "test_images": 10000,
+    "device": "cpu",
+    "torch_version": "2.2.2",
+    "torchvision_version": "0.17.2"
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "loss": 10.999681091308593,
+      "accuracy": 0.11
+    },
+    {
+      "epoch": 2,
+      "loss": 8.549057388305664,
+      "accuracy": 0.09
+    },
+    {
+      "epoch": 3,
+      "loss": 6.667072772979736,
+      "accuracy": 0.09
+    },
+    {
+      "epoch": 4,
+      "loss": 5.310429382324219,
+      "accuracy": 0.11
+    },
+    {
+      "epoch": 5,
+      "loss": 4.466719293594361,
+      "accuracy": 0.17
+    },
+    {
+      "epoch": 6,
+      "loss": 3.885461521148682,
+      "accuracy": 0.2
+    },
+    {
+      "epoch": 7,
+      "loss": 3.4762579441070556,
+      "accuracy": 0.23
+    },
+    {
+      "epoch": 8,
+      "loss": 3.1832159996032714,
+      "accuracy": 0.26
+    },
+    {
+      "epoch": 9,
+      "loss": 2.9312930345535277,
+      "accuracy": 0.3
+    },
+    {
+      "epoch": 10,
+      "loss": 2.7178504705429076,
+      "accuracy": 0.31
+    },
+    {
+      "epoch": 11,
+      "loss": 2.505700182914734,
+      "accuracy": 0.35
+    },
+    {
+      "epoch": 12,
+      "loss": 2.3335120916366576,
+      "accuracy": 0.39
+    },
+    {
+      "epoch": 13,
+      "loss": 2.16001718044281,
+      "accuracy": 0.42
+    },
+    {
+      "epoch": 14,
+      "loss": 2.0222639560699465,
+      "accuracy": 0.46
+    },
+    {
+      "epoch": 15,
+      "loss": 1.8985762357711793,
+      "accuracy": 0.52
+    },
+    {
+      "epoch": 16,
+      "loss": 1.780818557739258,
+      "accuracy": 0.54
+    },
+    {
+      "epoch": 17,
+      "loss": 1.6890762567520141,
+      "accuracy": 0.56
+    },
+    {
+      "epoch": 18,
+      "loss": 1.5934534788131713,
+      "accuracy": 0.57
+    },
+    {
+      "epoch": 19,
+      "loss": 1.4986057519912719,
+      "accuracy": 0.59
+    },
+    {
+      "epoch": 20,
+      "loss": 1.4233264088630677,
+      "accuracy": 0.6
+    },
+    {
+      "epoch": 21,
+      "loss": 1.3526257157325745,
+      "accuracy": 0.61
+    },
+    {
+      "epoch": 22,
+      "loss": 1.2785411596298217,
+      "accuracy": 0.62
+    },
+    {
+      "epoch": 23,
+      "loss": 1.2189593076705934,
+      "accuracy": 0.63
+    },
+    {
+      "epoch": 24,
+      "loss": 1.1507439374923707,
+      "accuracy": 0.63
+    },
+    {
+      "epoch": 25,
+      "loss": 1.0937991261482238,
+      "accuracy": 0.66
+    },
+    {
+      "epoch": 26,
+      "loss": 1.0410776019096375,
+      "accuracy": 0.67
+    },
+    {
+      "epoch": 27,
+      "loss": 0.9904603838920594,
+      "accuracy": 0.69
+    },
+    {
+      "epoch": 28,
+      "loss": 0.9389551401138305,
+      "accuracy": 0.71
+    },
+    {
+      "epoch": 29,
+      "loss": 0.8927476406097412,
+      "accuracy": 0.73
+    },
+    {
+      "epoch": 30,
+      "loss": 0.8511569023132324,
+      "accuracy": 0.74
+    }
+  ],
+  "checks": {
+    "features_unchanged": false,
+    "head_updated": true
+  },
+  "test_loss": 1.6958696246147156,
+  "test_accuracy": 0.5363,
+  "test_correct": 5363,
+  "test_total": 10000,
+  "confusion_matrix": [
+    [
+      604,
+      31,
+      70,
+      234,
+      8,
+      3,
+      24,
+      1,
+      5,
+      0
+    ],
+    [
+      2,
+      780,
+      98,
+      61,
+      111,
+      1,
+      0,
+      1,
+      81,
+      0
+    ],
+    [
+      258,
+      14,
+      612,
+      63,
+      26,
+      2,
+      13,
+      11,
+      9,
+      24
+    ],
+    [
+      69,
+      15,
+      112,
+      260,
+      1,
+      227,
+      13,
+      63,
+      162,
+      88
+    ],
+    [
+      5,
+      16,
+      7,
+      98,
+      742,
+      15,
+      11,
+      10,
+      22,
+      56
+    ],
+    [
+      5,
+      183,
+      8,
+      153,
+      86,
+      242,
+      16,
+      8,
+      153,
+      38
+    ],
+    [
+      47,
+      52,
+      65,
+      105,
+      64,
+      30,
+      571,
+      0,
+      3,
+      21
+    ],
+    [
+      7,
+      16,
+      49,
+      65,
+      37,
+      25,
+      1,
+      680,
+      98,
+      50
+    ],
+    [
+      15,
+      62,
+      26,
+      312,
+      31,
+      142,
+      9,
+      27,
+      310,
+      40
+    ],
+    [
+      23,
+      15,
+      23,
+      49,
+      68,
+      83,
+      13,
+      142,
+      31,
+      562
+    ]
+  ],
+  "duration_seconds": 3.39883517898852
+}

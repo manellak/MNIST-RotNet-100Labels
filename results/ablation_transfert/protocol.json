@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "complet_brut": [
+      "features64",
+      false
+    ],
+    "complet_normalise": [
+      "features64",
+      true
+    ],
+    "convolutions_brutes": [
+      "convolutions",
+      false
+    ],
+    "convolutions_normalisees": [
+      "convolutions",
+      true
+    ]
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 30,
+  "batch_size": 20,
+  "learning_rate": 0.001,
+  "mode": "frozen",
+  "num_digit_labels": 100,
+  "source_features_sha256": {
+    "42": "faf69a2cf675d023505c30de82b7b09a4dd3b2dae1acff5b6133b40b69d67959",
+    "123": "41bef61ea6c06d2f8b5556ca2135c02aeffda7dbd58522a7b066a415dff74baa",
+    "2026": "0ad07d06be425c5ee8ef2967ac11088da49593e1298a4ee68ff5409a485556d0"
+  },
+  "code_sha256": {
+    "scripts/ablate_transfer.py": "4fd815e727fcb7db8483454b9ab6ca50f5c39954e56eb8caa9c0ff785b631249",
+    "src/compare.py": "849895160c77eafd72c2a2b94f2b2af1476405762691823d5f79da1b52b71185",
+    "src/data.py": "7c0056d8a603219aae65f377e60fae806a81db142f10603202400d1a67c5c4df",
+    "src/engine.py": "04e835733b037deeffe1c12d31737246d1c86eecee3a73a1bececdcb02a69d8c",
+    "src/models.py": "9934a902914f73c2fe28c1ec4a974592a347e0730ce257790e0383fa22da5317",
+    "src/pretrain_rotnet.py": "d42937a238a3687059209d990333eb085379fe00a680c1045e094c108693f648",
+    "src/protocol.py": "c64e4a29cf6288484caa5d503a24180770e86e4428e73735b27457a25a5f2a6c",
+    "src/rotations.py": "2c91d94356ec61beefd04198522b4994c14b7ca37dd6898defddde1edf00b757",
+    "src/run_protocol.py": "03d5c0898ae890a41f20cf6d69d60819e094bd55dc261b7f761f2b9228210616",
+    "src/train_baseline.py": "9ee5b6998bfaf2130d0fe7fd769d0888ff837a63766ff0ede4b33d0676545d6a",
+    "src/train_supervised.py": "a3901343235408af98ae28776dea3cb0ea6ca7f3d1deeea09a7c9c6765cbcd10",
+    "src/transfer_cpu.py": "46b916e3c04201120a1722d8fbc3df17f53bb81335f1acc25b4f85106bf96640",
+    "src/transfer_learning.py": "57b84a24269079b83ad20b164cb77b48b962f10b5c14ad356b21c746af211b35"
+  },
+  "purpose": "Analyse descriptive après les premiers tests ; aucun choix du meilleur modèle.",
+  "limitation": "Le point de transfert change aussi la capacité de la tête ; ces deux effets restent liés."
+}

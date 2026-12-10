@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "selection": "deux premiers indices de chaque catégorie",
+  "purpose": "illustration descriptive, jamais sélection d’hyperparamètres",
+  "checkpoints": {
+    "B": "results/nouvelle_campagne/baseline_B/B_seed42.pt",
+    "D2": "results/nouveau_transfert/D2_seed42/model.pt"
+  },
+  "examples": [
+    {
+      "group": "Erreur de B corrigée par D2",
+      "test_index": 8,
+      "truth": 5,
+      "B": 6,
+      "D2": 5
+    },
+    {
+      "group": "Erreur de B corrigée par D2",
+      "test_index": 22,
+      "truth": 6,
+      "B": 2,
+      "D2": 6
+    },
+    {
+      "group": "Bonne réponse de B perdue avec D2",
+      "test_index": 7,
+      "truth": 9,
+      "B": 9,
+      "D2": 2
+    },
+    {
+      "group": "Bonne réponse de B perdue avec D2",
+      "test_index": 35,
+      "truth": 2,
+      "B": 2,
+      "D2": 3
+    },
+    {
+      "group": "Erreur des deux modèles",
+      "test_index": 9,
+      "truth": 9,
+      "B": 4,
+      "D2": 7
+    },
+    {
+      "group": "Erreur des deux modèles",
+      "test_index": 18,
+      "truth": 3,
+      "B": 2,
+      "D2": 2
+    }
+  ]
+}

@@ -4,8 +4,21 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
-# Résultats finaux RotNet partagés avec le groupe.
-results/rotnet/*
-!results/rotnet/seed42/
-!results/rotnet/seed123/
-!results/rotnet/seed2026/
+
+# Anciens essais et processus locaux, remplacés par results/.
+outputs/
+
+# Environnement de la campagne finale et fichiers de compilation.
+.venv-coherent/
+tmp/
+docs/rapport/*.aux
+docs/rapport/*.log
+docs/rapport/*.out
+docs/rapport/*.toc
+docs/rapport/*.xdv
+docs/rapport/*.fls
+docs/rapport/*.fdb_latexmk
+docs/rapport/*.synctex.gz
+
+# PDF intermédiaire : le rendu final est dans output/pdf/.
+docs/rapport/rapport.pdf

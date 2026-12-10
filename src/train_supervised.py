@@ -10,10 +10,11 @@ from torch.utils.data import DataLoader
 
 from src.engine import evaluate, set_seed, train_one_epoch
 from src.models import SmallCNN
+from src.protocol import provenance
 
 
 
-def train_reference(train_data, test_data, output_dir="results/reference_supervisee_40000_labels",
+def train_reference(train_data, test_data, output_dir="results/nouvelle_campagne/reference_supervisee_40000_labels",
                     seed=42, epochs=30, batch_size=128, learning_rate=0.001,
                     device=None):
     """Entraîne un modèle neuf, l'évalue une fois et enregistre ses résultats."""
@@ -30,7 +31,8 @@ def train_reference(train_data, test_data, output_dir="results/reference_supervi
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     set_seed(seed)
     model = SmallCNN(num_classes=10).to(device)
-    train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
+    generator = torch.Generator().manual_seed(seed)
+    train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True, generator=generator)
     test_loader = DataLoader(test_data, batch_size=batch_size, shuffle=False)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     history = []
@@ -43,7 +45,7 @@ def train_reference(train_data, test_data, output_dir="results/reference_supervi
 
     test_metrics = evaluate(model, test_loader, device)
     elapsed = time.perf_counter() - start
-    config = {"method": "A", "seed": seed, "epochs": epochs,
+    config = {"method": "A", "seed": seed, "epochs": epochs, "provenance": provenance(),
               "batch_size": batch_size, "learning_rate": learning_rate,
               "optimizer": "Adam", "architecture": "SmallCNN",
               "pool_indices": getattr(train_data, "split_path", None),

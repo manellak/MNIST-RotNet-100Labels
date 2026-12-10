@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,array}
+\usepackage{tikz,tcolorbox,fancyhdr,titlesec,enumitem,caption,listings,hyperref}
+\definecolor{Bordeaux}{HTML}{8A1538}
+\definecolor{Navy}{HTML}{182F45}
+\definecolor{Teal}{HTML}{087F83}
+\definecolor{Muted}{HTML}{596B78}
+\definecolor{Pale}{HTML}{F3F5F7}
+\definecolor{Line}{HTML}{DCE2E7}
+\hypersetup{colorlinks=true,linkcolor=Navy,citecolor=Bordeaux,urlcolor=Teal,pdftitle={MNIST avec seulement 100 labels : RotNet et transfert},pdfauthor={Sabrina Belaribi, Chaimaa Arsalane, Sirine Boughanem, Manel Lakrouz}}
+\urlstyle{same}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\setlist[itemize]{leftmargin=5mm,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Navy}}{\color{Bordeaux}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Navy}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=Navy},textfont={color=Muted},skip=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Muted}MNIST / 100 labels}
+\fancyhead[R]{\sffamily\small\color{Muted}Deep Learning · M2 MLSD}
+\fancyfoot[L]{\sffamily\scriptsize\color{Muted}Université Paris Cité · Projet de groupe}
+\fancyfoot[R]{\sffamily\small\color{Navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtcolorbox{pointcle}[1]{colback=Pale,colframe=Line,boxrule=.4pt,arc=1.5mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},colbacktitle=Navy,coltitle=white,fonttitle=\sffamily\bfseries}
+\newcommand{\figrapport}[4]{\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=#2\linewidth]{generated/#1.pdf}\captionof{figure}{#3}\label{#4}\end{minipage}\end{center}}
+\newcommand{\pct}{\,\%}
+\newcommand{\codepath}[1]{\texttt{\small\detokenize{#1}}}
+\setcounter{tocdepth}{1}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{Navy}\bfseries,commentstyle=\color{Teal},stringstyle=\color{Bordeaux},numbers=left,numberstyle=\tiny\color{Muted},numbersep=7pt,breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=4,frame=leftline,rulecolor=\color{Line},framesep=3mm,xleftmargin=5mm,aboveskip=6pt,belowskip=6pt,literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c c}}1 {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {û}{{\^u}}1 {É}{{\'E}}1 {À}{{\`A}}1 {’}{{'}}1 {→}{{$\rightarrow$}}1 {°}{{$^\circ$}}1 {−}{{$-$}}1 {×}{{$\times$}}1 {–}{{-}}1 {—}{{---}}1 {…}{{...}}3 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Bordeaux] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\fill[Pale] ([yshift=-218mm]current page.north west) rectangle (current page.south east);
+\end{tikzpicture}
+\begin{minipage}{.55\linewidth}\includegraphics[width=6.7cm]{assets/logo_universite_paris_cite.pdf}\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\raggedleft\sffamily\small\color{Muted}MASTER 2 MLSD\\[3pt]DEEP LEARNING\\[3pt]2026--2027\end{minipage}
+\vspace{27mm}
+
+{\sffamily\small\bfseries\color{Bordeaux}RAPPORT DE PROJET}\par\vspace{5mm}
+{\sffamily\fontsize{31}{35}\selectfont\bfseries\color{Navy}MNIST avec\\seulement\\100 labels}\par\vspace{8mm}
+{\sffamily\Large\color{Muted}Préentraînement RotNet\\et transfert d’apprentissage}\par\vspace{9mm}
+{\color{Bordeaux}\rule{36mm}{1.5pt}}\par\vspace{8mm}
+\begin{minipage}{.96\linewidth}Apprendre les rotations sans annotation, puis reconnaître les chiffres avec un budget limité de labels : protocole commun, diagnostic et adaptation sur CPU.\end{minipage}
+\vfill
+\begin{minipage}[t]{.56\linewidth}
+{\sffamily\small\bfseries\color{Bordeaux}RÉALISÉ PAR}\par\vspace{2mm}
+\textbf{Sabrina Belaribi}\\\textbf{Chaimaa Arsalane}\\\textbf{Sirine Boughanem}\\\textbf{Manel Lakrouz}
+\end{minipage}\hfill
+\begin{minipage}[t]{.37\linewidth}
+{\sffamily\small\bfseries\color{Bordeaux}ENCADREMENT}\par\vspace{2mm}
+Blaise Hanczar\\Module Deep Learning\\[5mm]
+{\sffamily\small\bfseries\color{Bordeaux}DATE}\par 10 décembre 2026
+\end{minipage}\vspace{10mm}
+\end{titlepage}
+\pagenumbering{arabic}
+\section*{Résumé}\addcontentsline{toc}{section}{Résumé}
+Reconnaître des chiffres manuscrits avec seulement 100 images étiquetées pose une difficulté : le réseau doit apprendre à généraliser à partir de très peu d’exemples. Ce projet étudie si un préentraînement auto-supervisé peut l’aider à exploiter les images disponibles sans annotation. Nous utilisons RotNet, qui apprend à prédire quatre rotations appliquées automatiquement aux images, avant de transférer ses caractéristiques à la classification des chiffres MNIST.
+
+Le protocole repose sur un pool fixe de 40\,000 images d’apprentissage et un test distinct de 10\,000 images. Pour chaque répétition, la baseline et les méthodes de transfert utilisent les mêmes 100 labels, soit dix exemples par chiffre. Les expériences sont réalisées avec trois graines et un budget de 30 époques par entraînement. Les performances sont présentées sous forme de moyenne et d’écart-type afin de rendre visible la variabilité des résultats.
+
+Les premiers essais ne montrent aucun gain du transfert : sa précision moyenne atteint 44,17\pct avec extracteur gelé et 52,11\pct avec fine-tuning, contre 78,85\pct pour le réseau entraîné directement sur les 100 exemples. Ce constat nous conduit à examiner l’apprentissage, puis à standardiser les caractéristiques et à réapprendre les couches denses au-dessus des convolutions RotNet. Les nouveaux tests atteignent alors 79,26\pct et 79,41\pct, sans label supplémentaire ni nouveau préentraînement.
+
+Cette amélioration est nette par rapport au transfert initial, mais le gain moyen du protocole sélectionné face à la baseline originale reste limité à 0,56 point et varie selon la graine. Les résultats sont donc intéressants pour comprendre comment mieux réutiliser RotNet, sans établir sa supériorité générale. Ils soulignent l’importance du choix des couches transférées et d’une comparaison rigoureuse avec une baseline simple.
+
+\vspace{3mm}
+Une analyse complémentaire croisant normalisation et point de transfert atteint 82,98\pct avec les convolutions brutes. Ce résultat, observé après les premières évaluations, reste exploratoire et ne remplace pas la méthode choisie sur validation.\par\medskip
+\textbf{Mots-clés :} MNIST ; 100 labels ; auto-supervision ; RotNet ; réseau convolutionnel ; transfert d’apprentissage.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section{Objectif et cadre du projet}
+\subsection{Question étudiée}
+Avec seulement 100 images étiquetées, un réseau voit peu d’exemples des différentes écritures de chaque chiffre. Il peut apprendre ces exemples sans réussir à reconnaître toutes les écritures nouvelles. Nous cherchons donc à utiliser les images disponibles sans annotation pour préparer son apprentissage. Notre question est la suivante : \emph{une tâche auxiliaire de prédiction des rotations améliore-t-elle la reconnaissance des chiffres avec le même budget de 100 labels ?}
+
+Les consignes demandent la description des méthodes, une baseline entraînée uniquement sur 100 exemples, les résultats obtenus, les références et le code commenté en annexe. Le présent rapport fournit ces éléments. Une référence supervisée sur 40\,000 labels est ajoutée pour situer les performances ; elle est explicitement exclue des méthodes respectant le budget de 100 labels.
+
+Notre démarche suit trois étapes. Nous établissons d’abord une baseline sur 100 labels, puis nous lui comparons un premier transfert RotNet. Comme ce transfert n’améliore pas les résultats, nous examinons son apprentissage et adaptons la manière de réutiliser les caractéristiques. Nous testons ensuite cette adaptation et conservons tous les résultats dans le bilan final.
+
+Le choix de trois graines et des variantes de transfert complète les consignes. Il permet d’examiner l’effet du hasard et de comprendre les limites de notre première méthode, sans augmenter le nombre de labels d’un modèle.
+\section{Données et protocole expérimental}
+\subsection{MNIST et séparation des données}
+MNIST contient des chiffres manuscrits en niveaux de gris, représentés par des images de $28\times28$ pixels. Le chargement utilise l’implémentation officielle de \texttt{torchvision.datasets.MNIST} \cite{torchvision}. Le train officiel contient 60\,000 images ; nous en conservons un sous-ensemble fixe de 40\,000 pour respecter la taille indiquée dans la consigne. Les 20\,000 autres images du train officiel ne sont pas utilisées. Le test officiel, distinct, contient 10\,000 images.
+
+Le pool est un tirage sans remise avec la graine 42, enregistré dans \codepath{splits/pool_seed42.npz}. Ce découpage est notre convention en l’absence de fichiers fournis par l’enseignant. Les indices désignent toujours des positions du train officiel, et non des positions locales dans un sous-ensemble.
+\figrapport{mnist_examples}{.74}{Exemples du pool d’apprentissage. Les labels affichés servent à l’illustration ; ils ne sont pas les cibles de la tâche de rotation.}{fig:mnist}
+\subsection{Budget de 100 labels}
+Pour chaque graine $s\in\{42,123,2026\}$, nous sélectionnons exactement 100 indices du pool : dix par chiffre, sans doublons. Les méthodes B, C et D, puis B2, C2 et D2, réutilisent \textbf{les mêmes indices pour une graine donnée}. Les tirages sont sauvegardés et ne sont pas refaits lors d’une lecture du notebook.
+
+La stratification exploite les annotations existantes pour construire un benchmark équilibré ; les modèles à 100 labels ne reçoivent ensuite que les 100 cibles retenues pour leur apprentissage supervisé. Le budget est compté par répétition, pas comme 300 labels réunis dans un même entraînement.
+\figrapport{pool_distribution}{.9}{Répartition des classes dans les 40\,000 images. Le pool n’est pas exactement équilibré ; les sous-ensembles de 100 labels contiennent dix exemples par classe.}{fig:pool}
+\subsection{Prétraitement commun}
+Toutes les méthodes utilisent \texttt{ToTensor} : un canal, type flottant et pixels dans $[0,1]$. Aucune augmentation supervisée supplémentaire n’est appliquée dans les expériences rapportées. Les rotations sont réservées au préentraînement.
+
+\subsection{Pourquoi trois graines aléatoires ?}
+Avec seulement 100 images étiquetées, le résultat peut dépendre fortement des exemples retenus. Certaines écritures sont plus faciles à reconnaître que d’autres ; un seul tirage pourrait donc donner une impression trop favorable ou trop défavorable de la méthode. L’initialisation du réseau et l’ordre de présentation des images peuvent également influencer l’apprentissage.
+
+Une \emph{graine aléatoire} est un nombre qui permet de reproduire ces choix. Nous utilisons \textbf{42, 123 et 2026} pour réaliser trois répétitions. Ces valeurs sont choisies arbitrairement : elles ne correspondent ni à un réglage optimal ni à un nombre de labels. Ce qui compte est de les fixer à l’avance, de conserver les indices tirés et d’utiliser les mêmes répétitions pour les méthodes comparées.
+
+Pour une graine donnée, la baseline et les transferts apprennent sur \textbf{les mêmes 100 images, dix par chiffre}. Entre les graines, le tirage des 100 exemples, l’initialisation et l’ordre des lots peuvent changer. Le préentraînement RotNet conserve, lui, le même pool de 40\,000 images : seules son initialisation et l’ordre des lots changent. Les trois tirages de labels ne sont pas nécessairement disjoints et ne sont jamais réunis pour entraîner un modèle sur 300 labels.
+
+Nous retenons trois répétitions comme compromis avec le temps de calcul disponible. Elles permettent de présenter une \textbf{moyenne accompagnée d’un écart-type}, plutôt que de retenir le score d’un seul essai. La moyenne résume la performance observée et l’écart-type indique sa variation entre les répétitions. Trois graines donnent cependant une première estimation de cette variabilité, sans suffire à démontrer un avantage statistiquement établi. Comme le tirage et l’initialisation changent ensemble, nous n’isolons pas ici leurs effets respectifs.
+
+Pour que la comparaison reste équitable, toutes les méthodes partagent le même pool et le même test. Pour une graine donnée, les méthodes à 100 labels utilisent aussi le même protocole de lots et la même initialisation de tête lorsque les dimensions correspondent. Les algorithmes déterministes sont activés dans la campagne commune ; les contrôles des fichiers et des indices sont présentés avec la reproduction en annexe.
+\subsection{Évaluation}
+La précision vaut le nombre de bonnes réponses divisé par 10\,000. Les matrices de confusion ont les vrais chiffres en lignes et les prédictions en colonnes. Nous présentons, pour les méthodes répétées, la moyenne $\bar a$ et l’écart-type échantillonnal :
+\[\bar a=\frac{1}{n}\sum_{s=1}^{n}a_s,\qquad s_a=\sqrt{\frac{1}{n-1}\sum_{s=1}^{n}(a_s-\bar a)^2},\quad n=3.\]
+Chaque modèle est évalué séparément sur le test. Nous calculons ensuite la moyenne des trois scores, sans retenir seulement le meilleur essai ni réunir les prédictions des trois modèles. L’écart-type n’est pas un intervalle de confiance. Les gains sont calculés sur les graines communes et exprimés en \emph{points de pourcentage}. Pour A, exécutée une seule fois, aucun écart-type n’est estimé.
+\section{Description des méthodes et lien avec l’article}
+\subsection{Architecture commune}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+\textbf{Couche} & \textbf{Sortie par image} & \textbf{Paramètres}\\\midrule
+Convolution $3\times3$, 1 vers 16 ; ReLU & $16\times28\times28$ & 160\\
+Max-pooling $2\times2$ & $16\times14\times14$ & 0\\
+Convolution $3\times3$, 16 vers 32 ; ReLU & $32\times14\times14$ & 4\,640\\
+Max-pooling $2\times2$, aplatissement & 1\,568 & 0\\
+Couche dense $1568\rightarrow64$ ; ReLU & 64 & 100\,416\\
+Sortie chiffres $64\rightarrow10$ & 10 scores & 650\\\midrule
+\textbf{Total classification} & & \textbf{105\,866}\\\bottomrule
+\end{tabularx}\end{center}
+Les convolutions extraient des motifs locaux dans les images. Les couches denses combinent ensuite ces informations pour produire les scores des classes. Nous appelons \emph{extracteur} la partie qui produit les caractéristiques et \emph{tête} la partie qui les utilise pour prédire la tâche visée.
+
+La sortie de rotation possède quatre classes au lieu de dix ; le modèle de préentraînement contient alors 105\,476 paramètres. Les sorties sont des scores bruts : l’entropie croisée applique la normalisation nécessaire au calcul de la perte.
+\subsection{Baseline B et référence A}
+La baseline B répond à une question simple : que peut apprendre notre CNN directement avec les 100 labels, sans préparation sur les images non annotées ? Elle constitue la comparaison essentielle du projet. B est initialisée aléatoirement ; aucun poids de A ni de RotNet n’est chargé. La référence A utilise la même architecture avec 40\,000 labels. Elle montre ce que ce réseau peut atteindre lorsque les annotations sont nombreuses, mais elle ne respecte pas le budget du projet. Ses poids ne servent jamais d’initialisation aux méthodes à 100 labels. L’optimiseur est Adam \cite{adam}.
+\subsection{RotNet : prédire une transformation connue}
+La méthode de Gidaris, Singh et Komodakis \cite{gidaris} apprend sans annotations de classes en prédisant une rotation appliquée à l’image. Pour chaque source $x_i$, notre fonction construit les quatre transformations $R_k(x_i)$, $k=0,1,2,3$, correspondant à $0$, $90$, $180$ et $270$ degrés. La cible $k$ est connue puisque le programme produit lui-même la transformation.
+
+Le réseau minimise :
+\[\mathcal L_{\mathrm{rot}}(\theta)=-\frac{1}{4N}\sum_{i=1}^{N}\sum_{k=0}^{3}\log p_\theta\!\left(k\mid R_k(x_i)\right).\]
+Par exemple, une image représentant un 7 est tournée de 90 degrés : la réponse attendue est alors « 90 degrés », et non « 7 ». Le programme connaît cette réponse puisqu’il a appliqué la transformation. RotNet utilise donc des cibles créées automatiquement, mais aucun label de chiffre. Les annotations de chiffres présentes dans MNIST sont ignorées dans cette boucle. Les transformations utilisent \texttt{torch.rot90}, sans interpolation. Un lot de 64 sources devient un lot de 256 versions tournées, groupées par angle. Une époque parcourt les 40\,000 sources, soit 160\,000 vues transformées ; ces vues ne sont pas 160\,000 images indépendantes.
+\figrapport{rotations}{.68}{Quatre orientations produites automatiquement. Le 7 aide à vérifier les angles ; les exemples de 0, 8 et 6 illustrent des ambiguïtés possibles.}{fig:rotations}
+\subsection{Transfert initial C et D}
+Après RotNet, nous remplaçons la sortie des angles par une sortie à dix chiffres. L’intérêt est de réutiliser ce que le réseau a déjà appris sur la forme des images. Nous testons deux possibilités et sauvegardons séparément l’extracteur et le modèle complet. Dans C, l’extracteur incluant la projection vers 64 caractéristiques reste gelé ; seule une tête neuve de 650 paramètres apprend les chiffres. Dans D, l’extracteur est également ajusté avec un taux dix fois plus faible que celui de la tête. C vérifie si les caractéristiques sont directement utilisables ; D vérifie s’il est utile de les adapter à la nouvelle tâche. Pour chaque graine, les deux modes partent du même extracteur et de la même tête initiale.
+\subsection{Notre adaptation face au papier}
+L’article étudie notamment CIFAR-10 avec un réseau Network-in-Network, SGD et 100 époques. Il réutilise des représentations intermédiaires et apprend un classifieur au-dessus de celles-ci. Notre petit CNN sur MNIST, Adam et les 30 époques constituent une adaptation au budget de calcul. Dans le passage semi-supervisé du papier, les quantités d’exemples sont données par catégorie : elles ne correspondent pas directement à nos 100 labels au total.
+
+La nouvelle variante décrite ensuite reprend l’idée de réutiliser les convolutions et de réapprendre une partie supérieure. Elle conserve cependant ses propres choix de normalisation et d’architecture. Nos scores ne sont donc pas une reproduction numérique des résultats CIFAR-10 du papier.
+\section{Baseline et préentraînement RotNet}
+\subsection{Réglages fixés}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lXlll@{}}\toprule
+\textbf{ID} & \textbf{Données} & \textbf{Époques} & \textbf{Lot} & \textbf{Taux Adam}\\\midrule
+A & 40\,000 images avec labels & 30 & 128 & $10^{-3}$\\
+B & 100 images avec labels & 30 & 20 & $10^{-3}$\\
+RotNet & 40\,000 sources sans chiffres & 30 & 64 sources & $10^{-3}$\\
+C & 100 images, extracteur gelé & 30 & 20 & tête $10^{-3}$\\
+D & 100 images, fine-tuning & 30 & 20 & extracteur $10^{-4}$ ; tête $10^{-3}$\\\bottomrule
+\end{tabularx}\end{center}
+La relance complète comprend 13 entraînements : A une fois, puis B, RotNet, C et D pour les trois graines. Elle utilise Python 3.12.3, PyTorch 2.2.2, torchvision 0.17.2, NumPy 1.26.4 et matplotlib 3.10.6 sur CPU, avec deux threads. Les fichiers de la campagne commune sont la source principale du rapport. Les anciennes exécutions, parfois réalisées avec d’autres versions, restent archivées.
+\subsection{Apprentissage de la tâche de rotation}
+\figrapport{rotnet_curves}{1}{Préentraînement sur les rotations pour les trois graines. La perte est en échelle logarithmique et la précision comporte un zoom vertical explicite. Ce sont des mesures d’apprentissage, pas des précisions de reconnaissance des chiffres.}{fig:rotnet}
+\begin{center}\small\input{generated/rotation_table.tex}\end{center}
+Les courbes montrent une diminution de la perte et une hausse rapide de la précision : le réseau apprend bien la tâche des angles sur les images utilisées pour l’entraîner. Un choix uniforme parmi les quatre angles donnerait une précision attendue de 25\pct. Toutefois, reconnaître une orientation et reconnaître un chiffre sont deux objectifs différents. Ces mesures d’apprentissage ne démontrent ni une généralisation des rotations à de nouvelles images, ni un avantage pour les chiffres. La comparaison avec la baseline est donc indispensable.
+\subsection{Première comparaison : aucun gain du transfert initial}
+\begin{center}\small\input{generated/initial_comparison_table.tex}\end{center}
+B obtient $78,85\pm3,37\pct$, contre $44,17\pm7,11\pct$ pour C et $52,11\pm3,93\pct$ pour D. Le fine-tuning améliore C mais reste inférieur au réseau neuf. Notre premier essai ne montre donc aucun bénéfice du préentraînement pour la classification des chiffres. A atteint 99,01\pct avec beaucoup plus de labels ; elle reste une référence de contexte.
+
+Ce résultat négatif est une étape utile du projet : il montre que la réussite sur les rotations ne suffit pas. Avant de modifier les réglages, nous cherchons à comprendre comment les modèles apprennent les 100 exemples.
+
+Les contrôles ne montrent pas d’erreur de split ni de chargement des poids. Un diagnostic sur les 100 images d’apprentissage met cependant en évidence une forte différence d’échelle : l’écart-type global des caractéristiques est d’environ 6 à 7 après RotNet, contre 0,04 pour un réseau neuf. Avec une tête neuve comparable, la perte initiale est proche de 12 au lieu de 2,3.
+
+Après les 30 époques, les modèles C classent correctement 50 à 68 des 100 exemples, et D 63 à 76, alors que B classe les 100 correctement lors d’une réévaluation. Les transferts initiaux n’apprennent donc même pas entièrement les exemples disponibles. Nous examinons en priorité l’échelle des caractéristiques et la partie du réseau réapprise. Ces observations motivent une adaptation, sans prouver une cause unique à la faiblesse des résultats.
+\section{Amélioration du transfert RotNet}
+\subsection{Ce que nous changeons et pourquoi}
+Nous conservons les RotNet déjà entraînés et les mêmes 100 labels. L’adaptation porte sur la manière de transférer leur apprentissage : nous réutilisons les convolutions, puis nous réinitialisons la projection dense et la sortie des chiffres. Ces couches peuvent ainsi apprendre de nouvelles combinaisons de caractéristiques pour la classification.
+
+Nous standardisons également les caractéristiques pour limiter les différences d’échelle entre leurs coordonnées. Ce choix cherche à faciliter l’apprentissage de la partie supérieure. Il ne garantit pas une amélioration : nous devons le tester et le comparer aux résultats initiaux. Cette première comparaison combine plusieurs changements. Une analyse complémentaire sépare ensuite la normalisation du choix du point de transfert, tout en conservant le lien entre ce point et la capacité de la tête.
+\subsection{Sélection à l’intérieur des 100 labels}
+Nous comparons deux options : standardiser les 64 caractéristiques de l’extracteur complet, ou transférer les convolutions et réinitialiser les couches denses. Pour chaque graine, les 100 exemples sont séparés de manière stratifiée en 80 images d’apprentissage et 20 de validation, soit huit et deux par chiffre. Aucun label extérieur au budget n’est utilisé.
+
+La standardisation s’écrit, pour chaque coordonnée $j$ :
+\[\widetilde z_j=\frac{z_j-\mu_j}{\sigma_j},\]
+avec $\mu_j$ et $\sigma_j$ calculés uniquement sur les 80 images d’apprentissage pendant la sélection. Une échelle égale à 1 remplace les écarts-types inférieurs à $10^{-6}$ pour éviter une division instable. Ces statistiques sont conservées avec le modèle pour appliquer exactement la même transformation aux images de test. Elles ne sont pas recalculées sur le test et n’ajoutent aucun paramètre appris.
+
+Les deux variantes sont entraînées 30 époques. Le choix commun aux trois graines maximise la moyenne des précisions de validation, puis minimise la perte moyenne en cas d’égalité. La sélection est écrite et son empreinte conservée avant le chargement du test pour ces nouvelles expériences.
+\figrapport{validation}{1}{Sélection du point de transfert sur les 20 images de validation par graine. Les points sont les répétitions individuelles ; les barres sont les moyennes. Ces valeurs ne sont pas des scores de test.}{fig:validation}
+Les convolutions sont retenues avec 63,3\pct de précision moyenne de validation, contre 46,7\pct pour les 64 caractéristiques standardisées. Les résultats individuels sont 45/70/75\pct contre 50/60/30\pct : le choix n’est donc pas meilleur sur chaque graine.
+\subsection{Nouvel entraînement sur les 100 labels et rôle des comparaisons}
+Une fois le choix fixé, les modèles finaux apprennent de nouveau sur les 100 exemples. Les statistiques de normalisation sont recalculées sur ces 100 images seulement. Les convolutions RotNet proviennent de la campagne commune ; aucun nouveau préentraînement n’est lancé.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
+\textbf{ID} & \textbf{Initialisation et apprentissage} & \textbf{Paramètres ajustés}\\\midrule
+B2 & Même CNN standardisé, initialisé aléatoirement ; toutes les couches apprennent à $10^{-3}$. & 105\,866\\
+C2 & Convolutions RotNet gelées ; projection $1568\rightarrow64$ et sortie neuves, apprises à $10^{-3}$. & 101\,066\\
+D2 & Même initialisation que C2 ; convolutions à $10^{-4}$ et couches supérieures à $10^{-3}$. & 105\,866\\\bottomrule
+\end{tabularx}\end{center}
+B2 est une baseline complémentaire : elle applique au CNN neuf la même standardisation que les transferts adaptés. C2 désigne le transfert avec convolutions gelées et D2 le transfert avec convolutions ajustées. Nous conservons aussi la baseline originale B dans toutes les conclusions.
+
+Le nombre total de paramètres reste identique entre B2, C2 et D2. Cependant, C2 dispose d’une tête beaucoup plus grande que C : son amélioration ne peut pas être imputée uniquement à la normalisation. B2 permet une comparaison à architecture standardisée identique ; B reste également visible pour éviter de remplacer une baseline plus forte par une référence plus faible.
+\section{Résultats et analyse}
+\subsection{Comparaison finale : conserver les premiers essais et les variantes adaptées}
+\begin{center}\input{generated/results_table.tex}\end{center}
+Ce tableau rassemble les deux étapes de notre démarche. Les lignes B/C/D décrivent la première comparaison ; B2/C2/D2 décrivent les nouveaux tests après adaptation. Nous ne remplaçons pas les premiers scores par les suivants : leur présence permet de comprendre ce qui s’est amélioré et ce qui reste limité. Les détails par graine figurent en annexe~\ref{ann:details}. A utilise 40\,000 labels ; seules les autres méthodes respectent le budget de 100 labels.
+\figrapport{final_comparison}{1}{Précision de test pour le transfert initial et le transfert adapté, séparées par une ligne verticale. Les barres d’erreur représentent l’écart-type échantillonnal, les points les trois répétitions.}{fig:comparison}
+\subsection{Des résultats intéressants, avec un gain limité face à la baseline}
+C2 et D2 atteignent respectivement $79,26\pm1,73\pct$ et $79,41\pm1,73\pct$. Les gains face aux transferts initiaux sont importants : 35,09 points pour C2 face à C et 27,30 pour D2 face à D. Ces nouveaux résultats sont intéressants parce qu’ils corrigent une grande partie de la faiblesse du premier transfert, sans label supplémentaire ni nouveau préentraînement. Cela montre qu’un même RotNet peut être beaucoup mieux exploité selon la partie réapprise. Toutefois, plusieurs éléments de l’apprentissage changent ensemble.
+
+Face à B2, les gains moyens sont de 3,63 et 3,78 points. Face à B, ils ne sont plus que de \textbf{0,41 et 0,56 point}. C2 dépasse B pour la graine 42, mais pas pour 123 ni 2026 ; D2 dépasse B pour 42 et 123, mais pas pour 2026. B2 est lui-même inférieur à B en moyenne. L’intérêt de l’adaptation est donc net par rapport à notre transfert initial, mais modeste face à l’apprentissage direct. La comparaison avec B reste la plus importante pour répondre à la question du projet.
+
+L’écart D2--C2 n’est que de 0,15 point en moyenne ; le fine-tuning ne gagne pas sur toutes les graines. Au vu du faible nombre de répétitions, nous ne formulons pas de conclusion de significativité statistique.
+\begin{tcolorbox}[title=Deux comparaisons à distinguer]
+D2 gagne \textbf{27,30 points} face au transfert initial D, mais seulement \textbf{0,56 point} face à la baseline B. Le premier gain mesure la correction de notre transfert ; le second répond à la question de l'intérêt de RotNet avec seulement 100 labels.
+\end{tcolorbox}
+\subsection{Analyse complémentaire : isoler les changements}
+Après les comparaisons précédentes, nous réalisons un plan de quatre variantes gelées, chacune répétée sur les trois graines. Nous croisons le point de transfert (extracteur complet à 64 sorties ou convolutions à 1568 sorties) avec la normalisation (absente ou présente). Les 100 indices, les convolutions sources, l'initialisation des couches neuves, l'ordre des lots, Adam à $10^{-3}$, les lots de 20 et les 30 époques restent identiques entre cas comparables. Aucun préentraînement supplémentaire n'est nécessaire.
+\begin{center}\small\input{generated/ablation_table.tex}\end{center}
+\figrapport{ablation}{1}{Analyse descriptive complémentaire : quatre variantes gelées, trois graines et 100 labels par essai. Les barres indiquent moyenne et écart-type ; les points sont les scores individuels.}{fig:ablation}
+La normalisation seule porte l'extracteur complet de 44,17 à 50,99\pct, soit $+6,82$ points, sans rejoindre la baseline. En transférant les convolutions et en réapprenant la projection dense, la variante brute atteint $82,98\pm2,98\pct$, soit $+38,81$ points face à l'extracteur complet brut et $+4,13$ points face à B. Ses scores sont 79,70, 83,74 et 85,51\pct : le gain face à B apparaît dans les trois essais.
+
+Avec ce point de transfert, la normalisation réduit au contraire la moyenne de 82,98 à 79,26\pct, soit $-3,72$ points ; elle est moins favorable sur chacune des trois graines. Nos données ne soutiennent donc pas une explication où la normalisation serait à elle seule responsable du progrès. Le changement de partie transférée et le réapprentissage d'une tête plus grande jouent ici un rôle majeur ; leurs effets restent liés par l'architecture.
+
+Cette analyse est \textbf{exploratoire et réalisée après observation des premiers tests}. Nous n'avons pas comparé ces quatre cas sur une validation indépendante avant de voir leurs scores de test. La variante brute à 82,98\pct est donc une piste prometteuse, et non une nouvelle méthode sélectionnée à l'avance. Nous conservons les résultats du protocole B2/C2/D2 et ne remplaçons pas rétroactivement D2 par le meilleur cas de cette analyse. Une confirmation demanderait un choix fixé sur l'apprentissage et la validation, puis une évaluation indépendante.
+\subsection{Lecture des courbes}
+\figrapport{training_curves}{1}{Moyennes des courbes d’apprentissage sur les 100 images, sur trois graines. Ces mesures n’utilisent pas un jeu de validation. Les nouvelles variantes adaptent plus efficacement la partie supérieure du réseau.}{fig:learning}
+La baseline B finit par reconnaître les 100 exemples d’entraînement. Pourtant, son score de test reste inférieur à 100\pct : elle ne couvre pas toute la diversité des écritures nouvelles. Cette différence montre pourquoi une bonne précision d’apprentissage ne suffit pas pour juger un modèle. Les transferts initiaux restent loin de cette mémorisation. Les variantes adaptées apprennent mieux les exemples disponibles, avec le même nombre d’époques. Cette progression rend leur transfert plus efficace dans nos essais, mais elle ne remplace pas l’évaluation sur le test. Les historiques d’apprentissage sont calculés pendant les mises à jour successives et peuvent différer d’une réévaluation du modèle final sur ces mêmes images.
+\subsection{Erreurs de classification}
+\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=.72\linewidth]{generated/confusion.pdf}\captionof{figure}{Matrices de confusion sur la graine 42 : B, B2, C2 et D2. Même test et même échelle de couleur ; les lignes sont les vrais chiffres.}\label{fig:confusion}\end{minipage}\end{center}
+La diagonale représente les bonnes réponses ; les cases hors diagonale décrivent les confusions. La comparaison par chiffre complète la moyenne globale : un gain moyen peut masquer une dégradation locale. La graine 42 sert d’illustration fixée, et non de meilleure exécution choisie après les résultats.
+
+Les rappels par classe de cette graine sont donnés en annexe. Ils permettent de vérifier les observations visuelles sans confondre effectifs de classes et proportions correctement reconnues. Ces matrices ne servent pas à modifier ensuite les réglages rapportés.
+\subsection{Quelques images : corrections, régressions et erreurs persistantes}
+\figrapport{error_examples}{.94}{Exemples de la graine 42 : deux premières images du test dans chacune des trois catégories indiquées. B est la baseline et D2 le transfert adapté avec fine-tuning. Les exemples sont choisis par ordre d’indice, sans recherche des cas les plus favorables.}{fig:errors}
+Ces images complètent les scores globaux. Par exemple, le 5 prédit comme un 6 par B est correctement reconnu par D2. À l’inverse, un 9 reconnu par B devient un 2 pour D2. Le transfert corrige donc certaines erreurs de la baseline, mais il peut également perdre des bonnes réponses. D’autres chiffres restent mal reconnus par les deux modèles. Un score moyen légèrement meilleur ne signifie donc pas que toutes les prédictions s’améliorent. Ces six cas servent uniquement à illustrer les comportements ; ils ne représentent pas la fréquence de chaque catégorie et ne servent pas à modifier les réglages.
+
+\section{Discussion, limites et pistes d’amélioration}
+\subsection{Interprétation prudente}
+Le projet confirme qu’un bon apprentissage de la tâche prétexte ne garantit pas un bon transfert. La normalisation et la réinitialisation des couches supérieures améliorent fortement l’utilisation du préentraînement dans notre adaptation, mais la baseline directe reste compétitive. Il serait incorrect de conclure que RotNet échoue en général à partir du premier protocole, ou qu’il domine systématiquement la baseline à partir de l’adaptation du transfert.
+
+Cette adaptation a été étudiée après les premiers résultats. Le choix du point de transfert utilise une validation interne aux 100 labels ; néanmoins, les scores de test ne constituent pas une confirmation indépendante de toute la démarche. Nous conservons cette limite dans l’interprétation.
+\subsection{Limites principales}
+\begin{itemize}
+\item Trois graines donnent une première mesure de dispersion, sans caractériser toute la variabilité. Les données de validation ne contiennent que vingt exemples par graine.
+\item La contrainte de dix exemples par chiffre est une convention de benchmark équilibré ; d’autres tirages de 100 annotations pourraient être moins favorables.
+\item La normalisation, le point de transfert et la capacité ajustable changent simultanément entre C et C2. L’analyse complémentaire sépare l’effet de la normalisation, mais le point de transfert et la capacité de la tête restent liés.
+\item Les rotations de certains chiffres sont ambiguës. Les caractéristiques peuvent se spécialiser dans la tâche des angles, sans préserver toutes les distinctions utiles aux chiffres.
+\item La taille du réseau, l’optimiseur et les budgets de labels diffèrent des expériences du papier. Une comparaison directe aux précisions CIFAR-10 serait trompeuse.
+\item La référence A utilise 400 fois plus de labels que B. Elle ne constitue pas un résultat sous la contrainte de 100 labels.
+\end{itemize}
+\subsection{Améliorations raisonnables sans GPU}
+L’analyse complémentaire justifie une prochaine comparaison fixée à l’avance entre transfert des convolutions brut et normalisé. Une validation croisée stratifiée à l’intérieur des mêmes 100 labels pourrait stabiliser ce choix. La baseline doit bénéficier d’un protocole de validation comparable.
+
+Ces expériences peuvent réutiliser les convolutions déjà entraînées et rester limitées à 30 époques de petites têtes. Cette validation croisée et cette confirmation indépendante ne sont pas réalisées ici. Toute nouvelle recherche doit être définie sur l’apprentissage et la validation, sans utiliser le test comme critère de choix. Augmenter massivement le nombre d’époques RotNet n’est pas la priorité suggérée par notre diagnostic.
+\section{Reproductibilité et conclusion}
+\subsection{Contrôles de cohérence}
+Les tableaux utilisent la campagne terminée et vérifiée : \codepath{results/nouvelle_campagne/}. L’adaptation du transfert est enregistrée séparément dans \codepath{results/nouveau_transfert/}. Chaque expérience conserve la configuration, les indices supervisés, l’historique, les métriques et le modèle. Les statistiques de standardisation sont enregistrées avec les poids du modèle. Les sauvegardes existantes ne sont pas remplacées silencieusement.
+
+Le contrôle des fichiers vérifie les 18 résultats du protocole principal à 100 labels ainsi que les 12 essais de l’analyse complémentaire : appartenance des indices au pool, validation disjointe, matrices totalisant 10\,000 images, nombre de bonnes réponses égal à la trace, précision cohérente et compatibilité des poids. Les nouveaux checkpoints ont également été rechargés et leurs matrices recalculées sans nouvel entraînement. Les tableaux et figures sont générés depuis les mesures sauvegardées.
+
+Les sources commentées sont reproduites en annexe, avec une copie figée et un inventaire d’empreintes. Le notebook principal détaille les étapes et lit les résultats par défaut ; les entraînements complets sont désactivés et les anciens résultats remplacés ont été supprimés. Le code exact du run reste conservé dans le dossier \codepath{source_snapshot/} de la campagne ; le manifeste original est inchangé. Les commandes de reproduction sont présentées en annexe~\ref{ann:repro}.
+\subsection{Conclusion}
+L’analyse complémentaire montre aussi que normaliser n’aide pas toujours : les convolutions brutes atteignent 82,98\pct, un résultat exploratoire à confirmer sans nouvelle sélection sur le test.
+
+Nous avons étudié la classification MNIST avec seulement 100 labels en construisant une baseline, un préentraînement RotNet et plusieurs modes de transfert. Notre démarche ne s’est pas limitée à produire un score : nous avons d’abord comparé les méthodes, constaté les limites du premier transfert, puis adapté celui-ci et réalisé de nouveaux tests.
+
+Le premier transfert n’améliorait pas la baseline : il obtenait 44,17\pct avec extracteur gelé et 52,11\pct avec fine-tuning, contre 78,85\pct pour le CNN neuf. Après standardisation des caractéristiques et réapprentissage des couches denses, les scores atteignent 79,26\pct et 79,41\pct. Ces résultats sont intéressants : ils montrent une amélioration nette par rapport à notre première adaptation de RotNet, sans utiliser davantage de labels.
+
+La réponse à notre problématique reste cependant nuancée. Dans le protocole sélectionné sur validation, le gain moyen face à la baseline originale est de 0,56 point et varie selon la graine. Dans nos conditions, RotNet ne donne donc pas automatiquement un avantage. La manière de réutiliser les caractéristiques compte beaucoup, et la baseline directe reste compétitive. L’analyse complémentaire suggère un gain plus grand avec les convolutions brutes, mais une confirmation indépendante reste nécessaire pour établir sa robustesse.
+\addcontentsline{toc}{section}{Références}
+\begin{thebibliography}{9}
+\bibitem{gidaris} Spyros Gidaris, Praveer Singh et Nikos Komodakis. \emph{Unsupervised Representation Learning by Predicting Image Rotations}. International Conference on Learning Representations (ICLR), 2018. \url{https://arxiv.org/abs/1803.07728}.
+\bibitem{adam} Diederik P. Kingma et Jimmy Ba. \emph{Adam: A Method for Stochastic Optimization}. ICLR, 2015. \url{https://arxiv.org/abs/1412.6980}.
+\bibitem{torchvision} Équipe PyTorch. \emph{torchvision.datasets.MNIST}. Documentation officielle. \url{https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.MNIST.html}. Les versions réellement utilisées sont consignées dans les configurations des expériences.
+\bibitem{logo} Université Paris Cité. \emph{Appellation, logo et charte graphique : tout ce qu’il faut savoir}. Source du logo officiel de la page de garde. \url{https://u-paris.fr/charte-graphique-et-outils/}.
+\end{thebibliography}
+\vspace{6mm}\begin{pointcle}{Sources expérimentales du rapport}
+Campagne commune : \codepath{results/nouvelle_campagne/}.\\Transfert adapté : \codepath{results/nouveau_transfert/}.\\Analyse complémentaire : \codepath{results/ablation_transfert/}.\\Sélection de la variante : \codepath{selection.json}.\\Les données de ce rapport sont des mesures du projet ; les résultats CIFAR-10 de l’article ne sont pas recopiés comme nos résultats.
+\end{pointcle}
+\appendix
+\section{Résultats détaillés par graine}\label{ann:details}
+\begin{center}\small\input{generated/detailed_table.tex}\end{center}
+Les graines appariées utilisent exactement les mêmes 100 indices entre méthodes. A est hors budget et n’est exécutée qu’une fois. Les gains sont calculés sur les valeurs non arrondies ; l’arrondi est réservé à l’affichage.
+\section{Reproduction et détails complémentaires}\label{ann:repro}
+\subsection{Environnement et commandes}
+La campagne commune et l’adaptation du transfert utilisent Python 3.12.3 et les versions exactes de \codepath{requirements-coherent.txt}. Les fichiers \codepath{pyproject.toml}, \codepath{.python-version} et \codepath{uv.lock} sont alignés sur cet environnement ; le verrou fixe aussi les dépendances indirectes pour une nouvelle installation. Les commandes suivantes s’exécutent depuis la racine du dépôt :
+\begin{lstlisting}[language={},numbers=none]
+python3.12 -m venv .venv-coherent
+# macOS / Linux
+source .venv-coherent/bin/activate
+# Windows : .venv-coherent\Scripts\Activate.ps1
+python -m pip install -r requirements-coherent.txt
+python -m pip install ipykernel
+python -c "from src.data import load_mnist; load_mnist()"
+python -m scripts.verify_results
+python -m scripts.build_report_assets
+\end{lstlisting}
+Pour relancer, choisir de nouveaux dossiers afin de conserver les résultats du rendu. La commande de transfert adapté se lance après la fin de la campagne et utilise les extracteurs de celle-ci :
+\begin{lstlisting}[language={},numbers=none]
+python -m src.run_protocol --check-only
+python -m src.run_protocol --output-dir results/autre_campagne
+python -m src.transfer_cpu --source results/autre_campagne \
+  --output-dir results/autre_transfert
+\end{lstlisting}
+La commande \codepath{python -m scripts.build_report} vérifie les résultats, régénère les figures et le code annexé, compile deux fois le LaTeX puis exporte le PDF et l’archive de sources. Elle ne relance aucun entraînement. Les fichiers temporaires de compilation sont créés hors du dépôt.
+
+Le premier téléchargement de MNIST nécessite Internet. Les vérifications en lecture seule et la compilation du rapport ne nécessitent pas de nouvel entraînement. Le verrou de campagne est prévu pour macOS/Linux et Windows ; l’exécution expérimentale rapportée a été vérifiée sur macOS.
+\subsection{Rappel par classe, graine 42}
+\begin{center}\small\input{generated/class_table.tex}\end{center}
+Chaque rappel est la diagonale de la ligne divisée par son effectif, et non par 10\,000. Le tableau accompagne la figure~\ref{fig:confusion}.
+\section{Structure du projet et dépôt GitHub}\label{ann:structure}
+\subsection{Se repérer dans les fichiers}
+Le notebook \codepath{pipeline.ipynb} constitue le point d’entrée pour suivre les expériences, consulter les figures et lire les interprétations. Les calculs communs sont regroupés dans \codepath{src/} pour que les méthodes réutilisent les mêmes fonctions. L’arborescence suivante présente les principaux dossiers du rendu :
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\footnotesize]
+MNIST-RotNet-100Labels/
+|-- README.md                 # installation et commandes
+|-- pipeline.ipynb            # etapes, figures et interpretations
+|-- pyproject.toml, uv.lock   # environnement verrouille
+|-- requirements-coherent.txt # installation pip alternative
+|-- src/                      # donnees, modeles et entrainements
+|-- scripts/                  # preparation, verifications et rapport
+|-- splits/                   # indices du pool et des 100 labels
+|-- data/                     # MNIST telecharge localement
+|-- results/
+|   |-- nouvelle_campagne/         # reference A, baseline B, RotNet, C/D
+|   |-- nouveau_transfert/       # variantes adaptees B2/C2/D2
+|   `-- ablation_transfert/      # quatre variantes descriptives
+|-- docs/                     # documentation et article
+|   `-- rapport/              # LaTeX, figures et code annexe
+`-- output/pdf/               # PDF final et sources LaTeX en ZIP
+\end{lstlisting}
+Les images MNIST sont téléchargées localement ; elles ne sont pas incluses dans le dépôt Git. Les fichiers de \codepath{splits/} fixent les sélections et permettent de réutiliser les mêmes données entre méthodes. Dans \codepath{results/}, les JSON conservent les configurations et les mesures, tandis que les fichiers \codepath{.pt} contiennent les poids des réseaux.
+\subsection{Comment les composants travaillent ensemble}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\sffamily\small,align=center},box/.style={draw=Line,fill=Pale,rounded corners=2mm,text width=41mm,minimum height=17mm}]
+\node[box] (data) at (0,0) {\textbf{Entrées communes}\\MNIST et indices dans \texttt{splits/}};
+\node[box] (training) at (5,0) {\textbf{Expériences}\\CNN, RotNet et transferts dans \texttt{src/}};
+\node[box] (results) at (10,0) {\textbf{Mesures sauvegardées}\\Poids, historiques et scores dans \texttt{results/}};
+\node[box] (audit) at (5,-2.5) {\textbf{Contrôle et présentation}\\Scripts de vérification et de génération};
+\node[box] (delivery) at (10,-2.5) {\textbf{Rendu}\\Notebook, figures et rapport PDF};
+\draw[->,thick,color=Teal] (data) -- (training);
+\draw[->,thick,color=Teal] (training) -- (results);
+\draw[->,thick,color=Teal] (results.south) -- ++(0,-.5) -| (audit.north);
+\draw[->,thick,color=Teal] (audit) -- (delivery);
+\end{tikzpicture}
+\end{center}
+Les expériences utilisent les mêmes fonctions de données, le même CNN et les mêmes boucles d'apprentissage. Le notebook présente les étapes et lit les fichiers sauvegardés ; il ne contient pas une deuxième implémentation du modèle. Les scripts de présentation reconstruisent les tableaux et graphiques à partir des mesures, sans entraîner de nouveau réseau.
+
+La référence A reste séparée : ses 40\,000 labels et ses poids ne sont jamais utilisés pour initialiser les méthodes à 100 labels. Les modèles C/D, puis C2/D2 et l'analyse complémentaire réutilisent les checkpoints RotNet de leur propre graine. Le test sert à mesurer la reconnaissance des chiffres ; les cibles de rotation sont créées automatiquement et n'augmentent pas le budget de labels de chiffres.
+\subsection{Rôle des principaux fichiers Python}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}X@{}}\toprule
+\textbf{Fichier dans \codepath{src/}} & \textbf{Rôle dans le projet}\\\midrule
+\codepath{data.py} et \codepath{models.py} & Charger les images, vérifier les sélections et définir le CNN commun.\\
+\codepath{engine.py} et \codepath{rotations.py} & Entraîner et évaluer les réseaux ; construire les quatre orientations et leurs cibles.\\
+\codepath{train_supervised.py} & Entraîner la référence A avec 40\,000 labels.\\
+\codepath{train_baseline.py} & Entraîner la baseline B directement sur les 100 labels.\\
+\codepath{pretrain_rotnet.py} & Apprendre les rotations sans labels de chiffres et sauvegarder l’extracteur.\\
+\codepath{transfer_learning.py} & Réaliser les transferts initiaux : extracteur gelé C et fine-tuning D.\\
+\codepath{transfer_cpu.py} & Réaliser les variantes standardisées B2/C2/D2, avec choix du point de transfert sur validation.\\
+\codepath{protocol.py} et \codepath{run_protocol.py} & Contrôler les entrées et enchaîner les treize entraînements de la campagne commune.\\
+\codepath{compare.py} & Rassembler les scores et comparer les méthodes sur les graines communes.\\\bottomrule
+\end{tabularx}\end{center}
+Les utilitaires de \codepath{scripts/} complètent ces fichiers : sélection des labels, vérification des rotations, audit des résultats et génération des figures du rapport. Les copies de code dans \codepath{docs/rapport/code/} servent aux listings de l’annexe ; les sources utilisées pour travailler et lancer les expériences restent dans \codepath{src/} et \codepath{scripts/}.
+\subsection{Documentation et construction du rendu}
+Le dossier \codepath{docs/} contient l'article de référence et la documentation de RotNet. Son sous-dossier \codepath{rapport/} contient les sources LaTeX, le logo dans \codepath{assets/}, les figures et tableaux générés dans \codepath{generated/}, puis les copies de code dans \codepath{code/}. Ces copies figées rendent l'annexe et l'archive LaTeX autonomes ; elles ne sont pas un deuxième emplacement de développement.
+
+Les utilitaires sont regroupés dans \codepath{scripts/}. En particulier, \codepath{build_error_examples.py} produit les six exemples descriptifs, \codepath{ablate_transfer.py} réalise l'analyse complémentaire, et \codepath{build_report.py} reconstruit les livrables. Les fichiers à remettre se trouvent dans \codepath{output/pdf/}. Les images MNIST, les environnements Python et les caches restent locaux.
+\subsection{Adresse du dépôt du groupe}
+\href{https://github.com/manellak/MNIST-RotNet-100Labels}{\textbf{GitHub : MNIST-RotNet-100Labels}}\\[2pt]
+\url{https://github.com/manellak/MNIST-RotNet-100Labels}
+
+Ce lien permet de retrouver le dépôt du groupe et son historique. Le présent rapport fournit également le code commenté dans l’annexe suivante : la lecture des méthodes ne dépend donc pas de l’accès au site. Pour reprendre les expériences, commencer par le \codepath{README.md}, préparer l’environnement indiqué, puis ouvrir le notebook depuis la racine du projet.
+
+\section{Code commenté en annexe}\label{ann:code}
+Les listings suivants reproduisent les sources Python du projet, sans exécuter d’entraînement pendant la compilation. Les commentaires et docstrings expliquent les étapes. Les numéros de ligne se rapportent aux copies figées dans \codepath{docs/rapport/code/}. Les empreintes SHA-256 sont conservées dans \codepath{generated/source_sha256.json}.
+
+Les copies de cette annexe sont régénérées depuis les sources actives par la commande \codepath{python -m scripts.build_report}. Elles ne doivent pas être modifiées directement.
+
+La lecture peut suivre cet ordre : données, modèle, fonctions communes, rotations, baseline, RotNet, transfert initial, transfert adapté, comparaison et orchestration. Les scripts de vérification et de génération des figures complètent la reproduction.
+\input{generated/code_listings.tex}
+\end{document}

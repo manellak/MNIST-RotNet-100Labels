@@ -1,0 +1,55 @@
+{
+  "A": {
+    "seed": 42,
+    "labels": 40000,
+    "epochs": 30,
+    "batch_size": 128,
+    "lr": 0.001
+  },
+  "B": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "labels": 100,
+    "epochs": 30,
+    "batch_size": 20,
+    "lr": 0.001
+  },
+  "RotNet": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "labels": 0,
+    "epochs": 30,
+    "batch_size": 64,
+    "lr": 0.001
+  },
+  "C": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "labels": 100,
+    "epochs": 30,
+    "batch_size": 20,
+    "lr_head": 0.001
+  },
+  "D": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "labels": 100,
+    "epochs": 30,
+    "batch_size": 20,
+    "lr_head": 0.001,
+    "lr_features": 0.0001
+  },
+  "selection": "dernière époque prévue ; pas de sélection ni réglage sur le test"
+}

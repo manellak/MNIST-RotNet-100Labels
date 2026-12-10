@@ -1,0 +1,7 @@
+{
+  "state": "passed",
+  "experiments": 12,
+  "same_100_labels": true,
+  "encoder_frozen": true,
+  "source_unchanged": true
+}

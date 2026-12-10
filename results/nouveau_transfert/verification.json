@@ -1,0 +1,9 @@
+{
+  "state": "passed",
+  "epochs": 30,
+  "same_100_labels": true,
+  "same_architecture": true,
+  "selection_before_test": true,
+  "historical_rotnet_unchanged": true,
+  "final_experiments": 9
+}

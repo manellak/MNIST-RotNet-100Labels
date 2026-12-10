@@ -1,0 +1,34 @@
+{
+  "seed": 2026,
+  "epochs": 30,
+  "batch_size_sources": 64,
+  "learning_rate": 0.001,
+  "source_images": 40000,
+  "digit_labels_used": 0,
+  "device": "cpu",
+  "torch_version": "2.2.2",
+  "data_source": "MNIST_train",
+  "pool_source": "splits/pool_seed42.npz",
+  "architecture": "src.models.SmallCNN",
+  "num_classes": 4,
+  "feature_dimension": 64,
+  "rotations_source": "src.rotations.rotate_batch",
+  "rotation_order": "0, 90, 180, 270 degrees counterclockwise; grouped by angle",
+  "provenance": {
+    "python_version": "3.12.3",
+    "torch_version": "2.2.2",
+    "torchvision_version": "0.17.2",
+    "numpy_version": "1.26.4",
+    "preprocessing": "ToTensor: float32, 1x28x28, pixels in [0,1], no augmentation",
+    "pool_sha256": "8335655915bcc652f1a0faccd3d9319cfe137a02162c781d5e50e0f5e5cc41f3",
+    "mnist_sha256": {
+      "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+      "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+      "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+      "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+    },
+    "deterministic_algorithms": true,
+    "cpu_threads": 2
+  },
+  "duration_seconds": 1674.3386655150098
+}

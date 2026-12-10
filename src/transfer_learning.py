@@ -16,20 +16,22 @@ from pathlib import Path
 import numpy as np
 import torch
 import torchvision
-from torch.utils.data import DataLoader, Subset
+from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 # Accepte un lancement direct ou un import depuis le notebook.
 if __package__ in (None, ""):
     from engine import evaluate, set_seed, train_one_epoch
     from models import SmallCNN
+    from data import load_labeled_subset
+    from protocol import ROOT, SEEDS, provenance, file_hash
 else:
     from .engine import evaluate, set_seed, train_one_epoch
     from .models import SmallCNN
+    from .data import load_labeled_subset
+    from .protocol import ROOT, SEEDS, provenance, file_hash
 
-ROOT = Path(__file__).resolve().parents[1]
 POOL = ROOT / "splits/pool_seed42.npz"
-SEEDS = (42, 123, 2026)
 # Nom de la méthode dans le protocole commun et dossier de résultats.
 MODES = {"frozen": ("C", "C_gele"), "finetune": ("D", "D_finetuning")}
 
@@ -42,24 +44,7 @@ def relative(path):
 
 def result_dir(mode, seed):
     """Dossier de résultats par défaut d'une méthode et d'une graine."""
-    return ROOT / "results/transfer" / f"{MODES[mode][1]}_seed{seed}"
-
-
-def load_labeled_subset(labels_path, train):
-    """Retourne les 100 images étiquetées après avoir vérifié le tirage.
-
-    Les indices désignent des positions dans le train officiel MNIST.
-    """
-    with np.load(labels_path, allow_pickle=False) as saved:
-        indices = saved["label_indices"]
-    with np.load(POOL, allow_pickle=False) as saved:
-        pool = saved["pool_indices"]
-    targets = train.targets.numpy()[indices]
-    if (indices.shape != (100,) or len(np.unique(indices)) != 100
-            or not np.isin(indices, pool).all()
-            or not np.array_equal(np.bincount(targets, minlength=10), np.full(10, 10))):
-        raise ValueError("Le fichier doit contenir 100 indices uniques du pool, 10 par chiffre.")
-    return Subset(train, indices.tolist()), indices
+    return ROOT / "results/nouvelle_campagne/transfer" / f"{MODES[mode][1]}_seed{seed}"
 
 
 def check_rotnet_checkpoint(features_path, seed):
@@ -75,8 +60,12 @@ def check_rotnet_checkpoint(features_path, seed):
     if (config["data_source"] != "MNIST_train" or config["digit_labels_used"] != 0
             or config["num_classes"] != 4 or config["architecture"] != "src.models.SmallCNN"):
         raise ValueError("Ce checkpoint n'est pas un préentraînement RotNet MNIST compatible.")
-    if not history or history[-1]["epoch"] != config["epochs"]:
+    if [row["epoch"] for row in history] != list(range(1, config["epochs"] + 1)):
         raise ValueError("Le préentraînement RotNet n'a pas atteint sa dernière époque prévue.")
+    saved_pool = np.load(folder / "pool_indices.npy", allow_pickle=False)
+    with np.load(POOL, allow_pickle=False) as saved:
+        if not np.array_equal(saved_pool, saved["pool_indices"]):
+            raise ValueError("Le pool du checkpoint RotNet diffère du pool commun.")
     return config
 
 
@@ -116,7 +105,7 @@ def train_transfer(mode="frozen", seed=42, features_path=None, labels_path=None,
     if epochs < 1 or batch_size < 1 or lr_head <= 0 or lr_features <= 0:
         raise ValueError("Époques, taille du lot et taux d'apprentissage invalides.")
     method, _ = MODES[mode]
-    features_path = Path(features_path or ROOT / f"results/rotnet/seed{seed}/features.pt")
+    features_path = Path(features_path or ROOT / f"results/nouvelle_campagne/rotnet/seed{seed}/features.pt")
     labels_path = Path(labels_path or ROOT / f"splits/labels_seed{seed}.npz")
     output = Path(output_dir) if output_dir else result_dir(mode, seed)
     if output.exists():
@@ -184,6 +173,7 @@ def train_transfer(mode="frozen", seed=42, features_path=None, labels_path=None,
     elapsed = time.perf_counter() - start
     config = {
         "method": method, "mode": mode, "seed": seed,
+        "provenance": provenance(seed), "source_checkpoint_sha256": file_hash(features_path),
         "labels_path": relative(labels_path), "labeled_indices": label_indices.tolist(),
         "num_digit_labels": len(labeled), "pool_indices": relative(POOL),
         "source_checkpoint": relative(features_path),
@@ -230,7 +220,7 @@ if __name__ == "__main__":
                         help="frozen = C (extracteur gelé), finetune = D (fine-tuning).")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--features", dest="features_path", type=Path,
-                        help="Extracteur RotNet (défaut : results/rotnet/seed<graine>/features.pt).")
+                        help="Extracteur RotNet (défaut : results/nouvelle_campagne/rotnet/seed<graine>/features.pt).")
     parser.add_argument("--labels", dest="labels_path", type=Path,
                         help="Indices des 100 labels (défaut : splits/labels_seed<graine>.npz).")
     parser.add_argument("--epochs", type=int, default=30)

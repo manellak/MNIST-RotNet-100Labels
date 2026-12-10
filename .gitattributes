@@ -1,0 +1,7 @@
+# Conserver les documents, images et checkpoints comme fichiers binaires.
+*.pdf binary
+*.png binary
+*.pt binary
+*.npz binary
+*.npy binary
+*.zip binary

@@ -1,0 +1,22 @@
+{
+  "src/compare.py": "cb89e242f2515a68323298df9d5facb45da634acae515c5e797acec4c74d8b19",
+  "src/data.py": "7c0056d8a603219aae65f377e60fae806a81db142f10603202400d1a67c5c4df",
+  "src/engine.py": "04e835733b037deeffe1c12d31737246d1c86eecee3a73a1bececdcb02a69d8c",
+  "src/models.py": "9934a902914f73c2fe28c1ec4a974592a347e0730ce257790e0383fa22da5317",
+  "src/pretrain_rotnet.py": "e1088900c4ae06c5bcb646c83eb997ac7dd0a8c03e50f01264a928190bf47f4c",
+  "src/protocol.py": "c64e4a29cf6288484caa5d503a24180770e86e4428e73735b27457a25a5f2a6c",
+  "src/rotations.py": "2c91d94356ec61beefd04198522b4994c14b7ca37dd6898defddde1edf00b757",
+  "src/run_protocol.py": "03d5c0898ae890a41f20cf6d69d60819e094bd55dc261b7f761f2b9228210616",
+  "src/train_baseline.py": "8fe6f6e9b947275d969c9aa6de0c31a8f4c6c096229a3b291858e6638e5ea76e",
+  "src/train_supervised.py": "a3901343235408af98ae28776dea3cb0ea6ca7f3d1deeea09a7c9c6765cbcd10",
+  "src/transfer_cpu.py": "ab92f11a450d022cf58e27be98f63ce9735de44f728f9da65ee17ba44942d831",
+  "src/transfer_learning.py": "a3868a200ccf3b7a3bdd3efae9535a4d4ca0135d71e7b2aa2d07cd2af51c9a06",
+  "scripts/ablate_transfer.py": "4fd815e727fcb7db8483454b9ab6ca50f5c39954e56eb8caa9c0ff785b631249",
+  "scripts/build_error_examples.py": "ac5ad96e9ea5c70abcc8dcc1ba08efe1f9a396797596e3e91af6fc1c687269f3",
+  "scripts/build_report.py": "0c72ddcfbbc24ce2422549e379392b345d006860736b683f19fd59c59b029c64",
+  "scripts/build_report_assets.py": "1f17a779b455ecea5e2d1078af0e99a9f6c8391f14114c1506efb5dc29f9f44c",
+  "scripts/diagnose_transfer.py": "61e1da611c2e9912a787a4f9327040a7c29d171c102a163cc65575fa21fb0e0c",
+  "scripts/select_labels.py": "0a07fc5a3186827bce11a1e845b0d8a44463188586f5bb32a0a8c2c5e6eb670e",
+  "scripts/verify_results.py": "d73626a70bd2b8653de70aa8f0a4c0c943d6626a75daf5ab89dbfe139744ddbc",
+  "scripts/verify_rotations.py": "73a12a568ee6e9ecf92206cfba986cb966384208ad0c0a057db2fb8003e2dc10"
+}

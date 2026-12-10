@@ -1,0 +1,64 @@
+\subsection{Chargement du pool et validation des 100 indices}
+\noindent\codepath{src/data.py}\par
+\lstinputlisting{code/src/data.py}
+\subsection{Architecture du CNN commun}
+\noindent\codepath{src/models.py}\par
+\lstinputlisting{code/src/models.py}
+\subsection{Entraînement et évaluation communs}
+\noindent\codepath{src/engine.py}\par
+\lstinputlisting{code/src/engine.py}
+\subsection{Rotations et cibles automatiques}
+\noindent\codepath{src/rotations.py}\par
+\lstinputlisting{code/src/rotations.py}
+\subsection{Sélection stratifiée des 100 labels}
+\noindent\codepath{scripts/select_labels.py}\par
+\lstinputlisting{code/scripts/select_labels.py}
+\subsection{Référence supervisée A}
+\noindent\codepath{src/train_supervised.py}\par
+\lstinputlisting{code/src/train_supervised.py}
+\subsection{Baseline B limitée à 100 labels}
+\noindent\codepath{src/train_baseline.py}\par
+\lstinputlisting{code/src/train_baseline.py}
+\subsection{Préentraînement RotNet et reprise}
+\noindent\codepath{src/pretrain_rotnet.py}\par
+\lstinputlisting{code/src/pretrain_rotnet.py}
+\subsection{Transfert initial gelé et fine-tuning}
+\noindent\codepath{src/transfer_learning.py}\par
+\lstinputlisting{code/src/transfer_learning.py}
+\subsection{Adaptation standardisée et sélection interne}
+\noindent\codepath{src/transfer_cpu.py}\par
+\lstinputlisting{code/src/transfer_cpu.py}
+\subsection{Comparaison et figures}
+\noindent\codepath{src/compare.py}\par
+\lstinputlisting{code/src/compare.py}
+\subsection{Empreintes et provenance}
+\noindent\codepath{src/protocol.py}\par
+\lstinputlisting{code/src/protocol.py}
+\subsection{Orchestration de la campagne commune}
+\noindent\codepath{src/run_protocol.py}\par
+\lstinputlisting{code/src/run_protocol.py}
+\subsection{Contrôle des résultats sauvegardés}
+\noindent\codepath{scripts/verify_results.py}\par
+\lstinputlisting{code/scripts/verify_results.py}
+\subsection{Génération des tableaux et figures du rapport}
+\noindent\codepath{scripts/build_report_assets.py}\par
+\lstinputlisting{code/scripts/build_report_assets.py}
+\subsection{Vérification visuelle des rotations}
+\codepath{scripts/verify_rotations.py}
+\lstinputlisting{code/scripts/verify_rotations.py}
+\subsection{Diagnostic de l’apprentissage sans utilisation du test}
+\codepath{scripts/diagnose_transfer.py}
+\lstinputlisting{code/scripts/diagnose_transfer.py}
+
+\subsection{Illustrations descriptives des erreurs de classification}
+\codepath{scripts/build_error_examples.py}
+\lstinputlisting[basicstyle={\ttfamily\fontsize{7.5}{8.2}\selectfont}]{code/scripts/build_error_examples.py}
+
+\subsection{Analyse séparée de la normalisation et du point de transfert}
+\codepath{scripts/ablate_transfer.py}
+\lstinputlisting[basicstyle={\ttfamily\fontsize{7.5}{8.2}\selectfont}]{code/scripts/ablate_transfer.py}
+
+\clearpage
+\subsection{Construction du rapport et des livrables}
+\codepath{scripts/build_report.py}
+\lstinputlisting[basicstyle={\ttfamily\fontsize{7.5}{8.2}\selectfont}]{code/scripts/build_report.py}

@@ -1,0 +1,7 @@
+Méthode | Labels | Graine 42 | Graine 123 | Graine 2026 | Moyenne | Écart-type | n
+A | 40000 | 99.01 % | — | — | 99.01 % | non estimable | 1
+B | 100 | 75.33 % | 79.17 % | 82.05 % | 78.85 % | 3.37 points | 3
+C | 100 | 48.47 % | 48.08 % | 35.96 % | 44.17 % | 7.11 points | 3
+D | 100 | 55.05 % | 53.63 % | 47.65 % | 52.11 % | 3.93 points | 3
+C − B (points), graines communes 42, 123, 2026 : moyenne -34.68
+D − B (points), graines communes 42, 123, 2026 : moyenne -26.74

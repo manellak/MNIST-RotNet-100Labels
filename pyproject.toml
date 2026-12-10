@@ -9,18 +9,19 @@ authors = [
     { name = "Sirine Boughanem" },
     { name = "Manel Lakrouz" },
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "matplotlib>=3.10.7",
-    "numpy>=2.3.5",
-    "torch>=2.10.0",
-    "torchvision>=0.25.0",
+    "matplotlib==3.10.6",
+    "numpy==1.26.4",
+    "torch==2.2.2",
+    "torchvision==0.17.2",
 ]
 
 [dependency-groups]
 # Noyau Jupyter pour exécuter pipeline.ipynb dans VS Code.
 dev = [
-    "ipykernel>=7.1.0",
+    "ipykernel==6.29.4",
+    "nbformat==5.10.4",
 ]
 
 [tool.uv]

@@ -6,6 +6,7 @@ Vrai entraînement : python src/pretrain_rotnet.py --seed 42
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -18,13 +19,14 @@ from torchvision import datasets, transforms
 if __package__ in (None, ""):
     from engine import set_seed
     from models import SmallCNN
+    from protocol import ROOT, SEEDS, provenance
     from rotations import rotate_batch
 else:
     from .engine import set_seed
     from .models import SmallCNN
+    from .protocol import ROOT, SEEDS, provenance
     from .rotations import rotate_batch
 
-ROOT = Path(__file__).resolve().parents[1]
 POOL = ROOT / "splits/pool_seed42.npz"
 
 
@@ -62,7 +64,7 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
     name = f"smoke_seed{seed}" if smoke_test else f"seed{seed}"
-    output = Path(output_dir) if output_dir else ROOT / "results/rotnet" / name
+    output = Path(output_dir) if output_dir else ROOT / "results/nouvelle_campagne/rotnet" / name
     output_display = (output.resolve().relative_to(ROOT)
                       if output.resolve().is_relative_to(ROOT) else Path(output.name))
     if output.exists() and not resume:
@@ -107,7 +109,11 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
         "rotations_source": "src.rotations.rotate_batch",
         "rotation_order": "0, 90, 180, 270 degrees counterclockwise; grouped by angle",
     }
+    if not smoke_test:
+        config["provenance"] = provenance()
     start_epoch, history = 0, []
+    elapsed_before = 0.0
+    started = time.perf_counter()
     if resume:
         checkpoint = torch.load(output / "rotnet.pt", map_location="cpu", weights_only=True)
         for key in ["seed", "batch_size_sources", "learning_rate", "source_images",
@@ -115,6 +121,7 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
             if checkpoint["config"][key] != config[key]:
                 raise ValueError(f"Paramètre modifié depuis le checkpoint : {key}.")
         start_epoch = checkpoint["epoch"]
+        elapsed_before = checkpoint["config"].get("duration_seconds", 0.0)
         history = checkpoint.get("history")
         if history is None:  # Compatibilité avec les anciennes sauvegardes.
             history = json.loads((output / "history.json").read_text(encoding="utf-8"))
@@ -160,6 +167,8 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
         print(f"Époque {epoch}/{epochs} | perte : {row['loss']:.4f}"
               f" | précision rotation : {100 * row['rotation_accuracy']:.2f} %")
 
+        config["duration_seconds"] = elapsed_before + time.perf_counter() - started
+
         # 4. Sauvegarder à chaque époque : modèle complet et extracteur pour le transfert.
         checkpoint = {"model_state_dict": model.state_dict(),
                       "optimizer_state_dict": optimizer.state_dict(),
@@ -176,6 +185,7 @@ def pretrain_rotnet(seed=42, epochs=30, batch_size=64, lr=0.001,
         (output / "history.tmp").write_text(json.dumps(history, indent=2), encoding="utf-8")
         (output / "history.tmp").replace(output / "history.json")
 
+    (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     plot_history(history, output)
     print(f"Résultats sauvegardés dans : {output_display}")
     return model, history
